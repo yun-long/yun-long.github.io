@@ -2,353 +2,241 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Research Projects - Yunlong Song</title>
-    <link rel="stylesheet" href="style.css?v=20260505-7">
+    <title>Research | Yunlong Song</title>
+    <meta name="description" content="Yunlong Song’s research projects, publications and demos on robotic manipulation, legged locomotion and autonomous flight.">
+    <link rel="stylesheet" href="style.css?v=11">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Font Awesome for modern icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
-    <div class="container">
-        <div class="sidebar">
-            <div class="profile-image-container">
-                <img src="images/me.jpg" alt="Yunlong Song" class="profile-image">
-            </div>
-            <div class="sidebar-links">
-                <a href="https://scholar.google.com/citations?user=EzAXL9QAAAAJ&hl=en" title="Google Scholar">
-                    <i class="fas fa-graduation-cap"></i>
-                </a>
-                <a href="https://x.com/realyunlong" title="Twitter">
-                    <i class="fab fa-x-twitter"></i>
-                </a>
-                <a href="https://github.com/yun-long" title="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/yunlong-song-a80baa124" title="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-            </div>
-            <br>
-            <a href="index.html" title="Home">Home</a>
-            <br>
-            <a href="project.html" title="Projects">Research Projects</a>
-            <br>
-            <a href="opensource.html" title="OpenSource">Open-source Code</a>
-            <br>
-            <a href="blog.html" title="Distill AI">Distill AI</a>
+    <header class="site-header" id="top">
+        <nav aria-label="Main">
+            <a href="index.html">About</a>
+            <a href="project.html" aria-current="page">Research</a>
+            <a href="opensource.html">Open source</a>
+            <a href="blog.html">Distill AI</a>
+        </nav>
+    </header>
+    <main class="research" id="papers">
+        <div class="research-heading">
+            <h1 id="papers-title">Research</h1>
+            <a href="https://scholar.google.com/citations?user=EzAXL9QAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="main-content">
-            <section class="project">
-            <h2>Research Projects</h2>
-            <p>
-              I am passionate about developing algorithms for robots that can learn to perform complex tasks in the real world.
-              Here are some of the projects I have worked on:
-            </p>
-          <div class="project-list">
+        <article id="cube">
+            <a class="preview demo" href="videos/rubik_web_crop.mp4" aria-label="Play dexterous manipulation demo">
+                <img src="images/rubik_web_crop.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>Dexterous manipulation</h2>
+                <p>Two robotic hands solve a Rubik’s Cube by shifting their grip between turns.</p>
+                <div class="citation" id="gene">
+                    <a href="https://www.genesis.ai/blog/gene-26-5-advancing-robotic-manipulation-to-human-level">GENE-26.5: Advancing Robotic Manipulation to Human Level</a>
+                    <p>Genesis AI Team · <em>Genesis AI Blog</em>, 2026</p>
+                </div>
+            </div>
+        </article>
 
-              <div class="project-item" id="cube">
-                  <div class="project-header">
-                      <a href="#cube" class="project-title" onclick="toggleDescription(this, event)">
-                          Dexterous manipulation <span class="toggle-icon">▼</span>
-                      </a>
-                  </div>
-                  <div class="project-description">
-                      <p>Two robotic hands solve a Rubik’s Cube at Genesis AI. <a href="index.html#gene">Read the report</a></p>
-                      <video class="project-video" controls playsinline preload="none" aria-label="Dexterous manipulation"
-                             poster="images/rubik_web_crop.jpg" src="videos/rubik_web_crop.mp4"></video>
-                  </div>
-              </div>
+        <article id="swarm">
+            <a class="preview demo" href="videos/perceptive_web.mp4" aria-label="Play quadruped swarms demo">
+                <img src="images/perceptive_web.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>Quadruped swarms</h2>
+                <p>We trained up to 512 simulated robots to navigate together and transferred the policy to six physical quadrupeds. Each robot uses one depth camera and yields to its neighbors without exchanging messages.</p>
+            </div>
+        </article>
 
-              <div class="project-item" id="racing">
-                  <div class="project-header">
-                      <a href="#racing" class="project-title" onclick="toggleDescription(this, event)">
-                          Superhuman Drone Racing <span class="toggle-icon">▼</span>
-                      </a>
-                  </div>
-                  <div class="project-description">
-                      <p>A racing drone trained with reinforcement learning competes against human champions. <a href="index.html#racing-paper">Related paper</a></p>
-                      <video class="project-video" controls playsinline preload="none" aria-label="Superhuman Drone Racing"
-                             poster="images/drone_racing.jpg" src="videos/drone_racing.mp4"></video>
-                  </div>
-              </div>
+        <article id="obstacle-avoidance">
+            <a class="preview demo" href="videos/vision_swarm.mp4" aria-label="Play vision-based obstacle avoidance demo">
+                <img src="images/papers/agile-flight.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>Vision-based obstacle avoidance</h2>
+                <p>Drones fly through forests at up to 20 m/s using a $21 onboard computer.</p>
+                <div class="citation">
+                    <a href="https://www.nature.com/articles/s42256-025-01048-0">Learning Vision-based Agile Flight via Differentiable Physics</a>
+                    <p>Y. Zhang*, Y. Hu*, <strong>Y. Song</strong>*, D. Zou and W. Lin · <em>Nature Machine Intelligence</em>, 2025</p>
+                </div>
+                <div class="resources">
+                    <a href="https://youtu.be/LKg9hJqc2cc">Full video</a>
+                </div>
+            </div>
+        </article>
 
-              <div class="project-item" id="agilicious">
-                  <div class="project-header">
-                      <a href="#agilicious" class="project-title" onclick="toggleDescription(this, event)">
-                          Agilicious <span class="toggle-icon">▼</span>
-                      </a>
-                  </div>
-                  <div class="project-description">
-                      <div class="video-text-container">
-                          <p>Agilicious combines open hardware and software for agile drone flight. This 3D animation shows how the vision sensor, onboard computer, flight controller and motors fit together.
-                              <a href="https://doi.org/10.1126/scirobotics.abl6259">Science Robotics, 2022</a> ·
-                              <a href="https://github.com/uzh-rpg/agilicious">Source code</a>
-                          </p>
-                          <video class="project-video" controls playsinline preload="none"
-                                 aria-label="Agilicious quadrotor assembly, with labeled views of its propulsion, computing, sensing and power components"
-                                 poster="images/agilicious.jpg" width="3840" height="2160" src="videos/agilicious.mp4">
-                              <a href="videos/agilicious.mp4">Watch the Agilicious assembly animation</a>
-                          </video>
-                      </div>
-                  </div>
-              </div>
+        <article id="locomotion">
+            <a class="preview demo" href="videos/cheetah.mp4" aria-label="Play quadruped locomotion demo">
+                <img src="images/mit_cheetah.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>Quadruped locomotion</h2>
+                <p>We used gradients from a physics simulator to teach a quadruped to walk and recover from disturbances.</p>
+                <div class="citation" id="locomotion-paper">
+                    <a href="https://openreview.net/forum?id=XopATjibyz">Learning Quadruped Locomotion Using Differentiable Simulation</a>
+                    <p><strong>Y. Song</strong>, S. Kim, and D. Scaramuzza · <em>CoRL</em>, 2024</p>
+                </div>
+                <div class="resources">
+                    <a href="https://youtu.be/weNq_w715xM">Full video</a>
+                    <a href="https://youtu.be/4dsS1jaLsn8">Oral presentation</a>
+                </div>
+            </div>
+        </article>
 
-              <div class="project-item" id="swarm">
-                  <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
-                          Differentiable simulation for quadruped control
-                          <span class="toggle-icon">▼</span>
-                      </a>
-                  </div>
-                  <div class="project-description">
-                          <p>
-                            Learning collective behavior for legged robot swarms is hard: realistic contact-rich
-                            simulation is not differentiable, while differentiable simulators are too simplified
-                            to capture legged locomotion. We introduce an asymmetric physics framework that
-                            decouples the two. A high-fidelity, non-differentiable simulator generates realistic
-                            motion and contact, while differentiable surrogate models provide the gradients used
-                            to train navigation and locomotion policies end-to-end. This enables up to 512
-                            quadrupeds to learn coordinated navigation in cluttered environments. At deployment,
-                            each robot relies only on a single forward-facing depth camera, with no communication,
-                            central planning, or global maps. The policies transfer zero-shot to six physical
-                            quadrupeds across five real-world scenarios, where the swarm exhibits emergent
-                            behaviors such as predictive avoidance, right-side yielding, pausing at bottlenecks,
-                            and wall following.
-                          </p>
-                          <video class="project-video" controls muted playsinline preload="none" poster="images/perceptive_web.jpg" width="1280" style="height:auto;aspect-ratio:16/9">
-                              <source src="videos/perceptive_web.mp4" type="video/mp4">
-                          </video>
-                  </div>
-              </div>
+        <article id="racing">
+            <a class="preview demo" href="videos/drone_racing.mp4" aria-label="Play superhuman drone racing demo">
+                <img src="images/drone.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>Superhuman drone racing</h2>
+                <p>A drone trained with reinforcement learning takes on human champions. In flight tests, our autonomous racer reached 108 km/h and accelerations above 12 g.</p>
+                <div class="citation" id="racing-paper">
+                    <a href="https://www.science.org/stoken/author-tokens/ST-1485/full">Reaching the Limit in Autonomous Racing: Optimal Control Versus Reinforcement Learning</a>
+                    <p><strong>Y. Song</strong>, A. Romero, M. Müller, V. Koltun, and D. Scaramuzza · <em>Science Robotics</em>, 2023</p>
+                </div>
+                <div class="resources">
+                    <a class="demo" id="racing-limit" href="videos/splits.mp4">Flight tests</a>
+                    <a class="demo" id="rl-training" href="videos/RL-Training.mp4">Training in simulation</a>
+                    <a href="https://youtu.be/HGULBBAo5lA">Full video</a>
+                    <a href="images/scirobotics_cover.jpg">Journal cover</a>
+                </div>
+            </div>
+        </article>
 
-              <div class="project-item">
-                  <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
-                          Vision-based obstacle avoidance
-                          <span class="toggle-icon">▼</span>
-                      </a>
-                  </div>
-                  <div class="project-description">
-                      <!-- <div class="video-text-container"> -->
-                          <p>
-                            Learning pixel-to-action control policies is challenging due to the high-dimensional
-                            and partially observable nature of the problem. This work
-                            combines deep learning with first-principle
-                            physics through differentiable simulation to
-                            enable autonomous navigation of multiple
-                            aerial robots through complex environments at
-                            high speed. Our approach optimizes a neural
-                            network control policy directly by
-                            backpropagating loss gradients through the
-                            robot simulation using a simple point-mass
-                            physics model and a depth rendering engine.
-                            Despite this simplicity, our method excels in
-                            challenging tasks for both multi-agent and
-                            single-agent applications with zero-shot
-                            sim-to-real transfer. In multi-agent
-                            scenarios, our system demonstrates
-                            self-organized behavior, enabling autonomous
-                            coordination without communication or
-                            centralized planning - an achievement not
-                            seen in existing traditional or
-                            learning-based methods. In real-world forest
-                            environments, it navigates at speeds up to 20
-                            m/s. All these capabilities are deployed on a
-                            budget-friendly $21 computer, costing less
-                            than 5% of a GPU-equipped board used in
-                            existing systems.
+        <article id="agilicious">
+            <a class="preview demo" href="videos/agilicious.mp4" aria-label="Play the Agilicious assembly animation">
+                <img src="images/papers/agilicious.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>Agilicious</h2>
+                <p>This 3D animation shows how the motors, vision sensor, onboard computer and flight controller fit together.</p>
+                <div class="citation">
+                    <a href="https://rpg.ifi.uzh.ch/docs/ScienceRobotics22_Foehn.pdf">Agilicious: Open-Source and Open-Hardware Agile Quadrotor for Vision-Based Flight</a>
+                    <p>P. Foehn, E. Kaufmann, A. Romero, R. Penicka, S. Sun, L. Bauersfeld, T. Laengle, G. Cioffi, <strong>Y. Song</strong>, A. Loquercio, and D. Scaramuzza · <em><a href="https://doi.org/10.1126/scirobotics.abl6259">Science Robotics</a></em>, 2022</p>
+                </div>
+                <div class="resources">
+                    <a href="https://github.com/uzh-rpg/agilicious">Code</a>
+                </div>
+            </div>
+        </article>
 
-                          </p>
-                          <video class="project-video" autoplay loop muted playsinline>
-                              <source src="videos/vision_swarm.mp4" type="video/mp4">
-                          </video>
-                      <!-- </div> -->
-                  </div>
-              </div>
+        <article id="mpc">
+            <a class="preview demo" href="videos/highmpc.mp4" aria-label="Play model predictive control for agile flight demo">
+                <img src="images/papers/policy-search.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>Model predictive control for agile flight</h2>
+                <p>We used policy search to learn how to tune a controller as a drone flies through a moving hoop.</p>
+                <div class="citation">
+                    <a href="https://ieeexplore.ieee.org/abstract/document/9719129">Policy Search for Model Predictive Control for Agile Drone Flight</a>
+                    <p><strong>Y. Song</strong> and D. Scaramuzza · <em>IEEE T-RO</em>, 2022</p>
+                </div>
+                <div class="citation">
+                    <a href="https://arxiv.org/abs/2007.10284">Learning High-level Policies for Model Predictive Control</a>
+                    <p><strong>Y. Song</strong> and D. Scaramuzza · <em>IROS</em>, 2020 (my first publication)</p>
+                </div>
+                <div class="resources">
+                    <a href="https://youtu.be/Qei7oGiEIxY">T-RO video</a>
+                    <a href="https://youtu.be/2uQcRnp7yI0">IROS video</a>
+                    <a href="https://github.com/uzh-rpg/high_mpc">Code</a>
+                </div>
+            </div>
+        </article>
 
-              <div class="project-item">
-                  <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
-                          Reaching the Limit in Autonomous Drone Racing
-                          <span class="toggle-icon">▼</span>
-                      </a>
-                  </div>
-                  <div class="project-description">
-                      <!-- <div class="video-text-container"> -->
-                          <p>
-                            How can we push a robot to its absolut limits in the physical world?
-                            We developed one of the world fastest autonomous drone and pushed this machine to its maximum performance
-                            in the real world, achieving a peak acceleration greater than 12g and
-                            a peak velocity of 108 km/h.
-                            The key to our success is a neural network policy trained with reinforcement learning.
-                            Our neural network policy achieved superhuman control performance within minutes of training on
-                            a standard workstation. Additinally, our study indicates that the fundamental advantage of
-                            reinforcement learning over optimal control is not that
-                            it optimizes its objective better but that it optimizes a better objective.
-                            RL can directly optimize a task-level objective and can leverage domain randomization
-                            to cope with model uncertainty, allowing the discovery of more robust control responses.
-                          </p>
-                          <video class="project-video" autoplay loop muted playsinline>
-                              <source src="videos/splits.mp4" type="video/mp4">
-                          </video>
-                          <h3 id="rl-training">Drone Racing: RL Training</h3>
-                          <p>Watch the simulated flight paths change over 400 iterations of reinforcement learning.</p>
-                          <video class="project-video" controls muted playsinline preload="none"
-                                 aria-labelledby="rl-training" poster="images/rl-training.jpg"
-                                 src="videos/RL-Training.mp4"></video>
-                      <!-- </div> -->
-                  </div>
-              </div>
+        <article id="flightmare">
+            <a class="preview" href="https://youtu.be/m9Mx1BCNGFU" aria-label="Watch the Flightmare video on YouTube">
+                <img src="images/papers/flightmare.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>Flightmare</h2>
+                <p>We built a simulator that runs many quadrotor flights in parallel and renders the camera views needed to train vision-based pilots.</p>
+                <div class="citation">
+                    <a href="https://proceedings.mlr.press/v155/song21a.html">Flightmare: A Flexible Quadrotor Simulator</a>
+                    <p><strong>Y. Song</strong>, S. Naji, E. Kaufmann, A. Loquercio, D. Scaramuzza · <em>CoRL</em>, 2020 (proceedings published in 2021)</p>
+                </div>
+                <div class="resources">
+                    <a href="https://github.com/uzh-rpg/flightmare">Code</a>
+                </div>
+            </div>
+        </article>
 
+        <article id="gran-turismo">
+            <a class="preview demo" href="videos/gt.mp4" aria-label="Play the Gran Turismo Sport demo">
+                <img src="images/gt.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>Gran Turismo Sport</h2>
+                <p>In 2019, I led a project with two master’s students to train a racing agent using reinforcement learning. Sony AI continued the work and later released GT Sophy.</p>
+                <div class="resources">
+                    <a href="https://www.nature.com/articles/s41586-021-04357-7">Follow-up in Nature</a>
+                    <a href="https://www.gran-turismo.com/us/gran-turismo-sophy/project/">GT Sophy</a>
+                </div>
+            </div>
+        </article>
 
-              <div class="project-item" id="locomotion">
-                  <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
-                          Quadruped Locomotion
-                          <span class="toggle-icon">▼</span>
-                      </a>
-                  </div>
-                  <div class="project-description">
-                      <div class="video-text-container">
-                          <p>
-                              This project presents one of the
-                              earlist successful applications of differentiable
-                              simulation for real-world quadruped locomotion.
-                              Differentiable simulation promises
-                              fast convergence and stable training by computing
-                              low-variance first-order gradients using robot
-                              dynamics. However, its usage for legged robots is
-                              still limited to simulation. The main challenge
-                              lies in the complex optimization landscape of
-                              robotic tasks due to discontinuous dynamics. This
-                              work proposes a new differentiable simulation
-                              framework to overcome these challenges.
-                          </p>
-                          <video class="project-video project-video-small" controls muted playsinline preload="none" poster="images/locomotion-preview.jpg" width="1280" style="height:auto;aspect-ratio:16/9">
-                              <source src="videos/cheetah.mp4" type="video/mp4">
-                          </video>
-                      </div>
-                  </div>
-              </div>
+        <article id="pendulum">
+            <a class="preview demo" href="videos/pendulum.mp4" aria-label="Play real-world reinforcement learning demo">
+                <img src="images/furuta.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>Real-world reinforcement learning</h2>
+                <p>I trained a neural network in simulation, then fine-tuned it on a physical Furuta pendulum. The controller keeps the pendulum upright even when it gets knocked off balance.</p>
+            </div>
+        </article>
 
-
-              <div class="project-item">
-                  <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
-                          Optimal Control for Agile Flight
-                          <span class="toggle-icon">▼</span>
-                      </a>
-                  </div>
-                  <div class="project-description">
-                      <!-- <div class="video-text-container"> -->
-                          <p>
-                            This project aims to design an optimal controller for agile drone flight. Model
-                            Predictive Control (MPC) provides near optimal performance by leveraging models and numerical
-                            optimization. However, a key challenge lies in defining an effective loss function with
-                            well-tuned hyperparameters, which is task-specific and difficult to search.
-                            To address this, we introduce a policy-search-for-model-predictive-control
-                            framework that employs policy search to automatically search high-level decision
-                            variables for MPC. Specifically, we formulate MPC as a parameterized controller, where
-                            traditionally hard-to-optimize decision variables are represented as high-level policies
-                            and learned through policy search. This approach enables MPC to adapt to changing environments.
-                          </p>
-                          <video class="project-video" autoplay loop muted playsinline>
-                              <source src="videos/highmpc.mp4" type="video/mp4">
-                          </video>
-                      <!-- </div> -->
-                  </div>
-              </div>
-
-              <div class="project-item">
-                  <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
-                          Building Superhuman Game Agent for Gran Turismo Sport
-                          <span class="toggle-icon">▼</span>
-                      </a>
-                  </div>
-                  <div class="project-description">
-                      <div class="video-text-container">
-                          <p>
-                            Back in 2019, SONY wanted to develop a superhuman game agent for Gran Turismo Sport.
-                            The goal was to develop a neural network policy that can drive a car in the game at superhuman
-                            performance. The director of SONY AI in Zurich approached to us and asked for help.
-                            I took a leading role of this project and worked closely with two Master students.
-                            We applied reinforcement learning to train a neural network policy that can drive a car in the game
-                            at superhuman performance. Later, SONY AI continued this project and made a significant progress,
-                            resulting in a publication in <a href="https://www.nature.com/articles/s41586-021-04357-7">Nature</a>.
-                            More importantly, SONY developed a commericaillized version of the game agent, called <a href="https://www.gran-turismo.com/us/gran-turismo-sophy/project/">GT Sophy</a>.
-                          </p>
-                          <video class="project-video project-video-small" autoplay loop muted playsinline>
-                              <source src="videos/gt.mp4" type="video/mp4">
-                          </video>
-                      </div>
-                  </div>
-              </div>
-
-              <div class="project-item">
-                  <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
-                          Real-world Reinforcement Learning for Inverted Pendulum
-                          <span class="toggle-icon">▼</span>
-                      </a>
-                  </div>
-                  <div class="project-description">
-                      <div class="video-text-container">
-                          <p>
-                            Back in 2018, reinforcement learning for real-world robotic tasks was still in its infancy.
-                            During my master thesis, I developed a model-free reinforcement learning
-                            algorithm for the inverted pendulum task. The goal is to train a neural network policy to
-                            balance the Furuta pendulum in the real world. The policy is trained using Information-Loss-Bounded
-                            Policy Optimization with a reward function that penalizes the distance between the pendulum and
-                            the upright position. After training the policy in simulation, we then fine-tuned it in the real world.
-                            The policy is able to balance the inverted pendulum in the real world, despite the presence of
-                            various disturbances. The Furuta-Pendulum is a rotational inverted pendulum, an
-                            under-actuated system invented by Katsuhisa Furuta and colleagues at Tokyo Institute
-                            of Technology in 1992. Since then, it has become a standard research platform for
-                            demonstrating performance of linear and non-linear control laws.
-                          </p>
-                          <video class="project-video project-video-small" autoplay loop muted playsinline>
-                              <source src="videos/pendulum.mp4" type="video/mp4">
-                          </video>
-                      </div>
-                  </div>
-              </div>
-          </div>
-        </section>
-    </div>
+        <article id="thesis-title">
+            <a class="preview" href="https://youtu.be/DskNmbKzwf0?si=PYfEU-9RyGKbAZt2" aria-label="Watch the PhD defense on YouTube">
+                <img src="images/phd_defense.jpg" width="240" height="135" loading="lazy" alt="">
+            </a>
+            <div>
+                <h2>PhD thesis</h2>
+                <div class="citation">
+                    <a href="https://www.zora.uzh.ch/id/eprint/277906/1/277906.pdf#page=19.89">Learning Robot Control: From Reinforcement Learning to Differentiable Simulation</a>
+                    <p><strong>Yunlong Song</strong>, <em>summa cum laude</em> · <em>University of Zurich</em>, 2024</p>
+                    <p>Committee members were <a href="https://rpg.ifi.uzh.ch/people_scaramuzza.html">Davide Scaramuzza</a>, <a href="https://rsl.ethz.ch/the-lab/people/person-detail.MTIxOTEx.TGlzdC8yNDQxLC0xNDI1MTk1NzM1.html">Marco Hutter</a>, <a href="https://sites.google.com/view/riedmiller/home">Martin Riedmiller</a> and <a href="https://yukezhu.me/">Yuke Zhu</a>.</p>
+                </div>
+                <div class="resources">
+                    <a href="https://youtu.be/DskNmbKzwf0?si=PYfEU-9RyGKbAZt2">PhD defense</a>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer class="site-footer">
+        <span>© Yunlong Song</span>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+    <dialog id="demo-player" aria-labelledby="demo-title">
+        <div>
+            <h2 id="demo-title"></h2>
+            <button type="button" aria-label="Close video" autofocus>×</button>
+        </div>
+        <video controls playsinline></video>
+    </dialog>
     <script>
-    function toggleDescription(element, event) {
-        // Prevent default link behavior
-        event.preventDefault();
+        const dialog = document.getElementById('demo-player');
+        const video = dialog.querySelector('video');
+        const title = document.getElementById('demo-title');
 
-        // Find the description div
-        const description = element.closest('.project-item').querySelector('.project-description');
-        const toggleIcon = element.querySelector('.toggle-icon');
-
-        // Toggle visibility
-        if (description.style.display === 'none') {
-            description.style.display = 'block';
-            toggleIcon.textContent = '▲';
-        } else {
-            description.style.display = 'none';
-            toggleIcon.textContent = '▼';
+        // Direct media links also work without JavaScript or native dialogs.
+        if (dialog.showModal) {
+            for (const link of document.querySelectorAll('a.demo')) {
+                link.addEventListener('click', event => {
+                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    title.textContent = link.textContent.trim() || link.closest('article').querySelector('h2').textContent;
+                    video.src = link.href;
+                    dialog.showModal();
+                    video.play().catch(() => { /* Native playback controls remain available. */ });
+                });
+            }
+            dialog.querySelector('button').addEventListener('click', () => dialog.close());
+            dialog.addEventListener('click', event => {
+                if (event.target === dialog) dialog.close();
+            });
+            dialog.addEventListener('close', () => {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            });
         }
-    }
-
-    // On page load, set all project descriptions to be visible by default
-    document.addEventListener('DOMContentLoaded', function() {
-        const projectDescriptions = document.querySelectorAll('.project-description');
-        const toggleIcons = document.querySelectorAll('.toggle-icon');
-
-        projectDescriptions.forEach(description => {
-            description.style.display = 'block';
-        });
-
-        toggleIcons.forEach(icon => {
-            icon.textContent = '▲';
-        });
-    });
     </script>
 </body>
 </html>

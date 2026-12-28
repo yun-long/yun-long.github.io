@@ -3,286 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <title>Yunlong Song | Robotics Research</title>
-    <meta name="description" content="Yunlong Song’s robotics research, demos and publications on dexterous manipulation, autonomous flight and reinforcement learning.">
+    <meta name="description" content="Yunlong Song is a founding research scientist at Genesis AI. Read his biography and watch his robotics research reel.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="style.css?v=20260507-5">
-    <link rel="stylesheet" href="home.css?v=8">
+    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="home.css?v=12">
 </head>
 <body>
-    <header>
-        <img src="images/me.jpg" alt="Yunlong Song">
-        <div>
-            <h1>Yunlong Song <span lang="zh">宋运龙</span></h1>
-            Founding Research Scientist at <a href="https://genesis-ai.company/">Genesis&nbsp;AI</a>
-            <div class="social">
-                <a href="https://scholar.google.com/citations?user=EzAXL9QAAAAJ&hl=en">Google Scholar</a>
-                <a href="https://x.com/realyunlong">X</a>
-                <a href="https://github.com/yun-long">GitHub</a>
-                <a href="https://www.linkedin.com/in/yunlong-song-a80baa124">LinkedIn</a>
-            </div>
-        </div>
+    <header class="site-header" id="top">
         <nav aria-label="Main">
-            <a href="project.html">Projects</a>
-            <a href="#papers">Publications</a>
+            <a href="index.html" aria-current="page">About</a>
+            <a href="project.html">Research</a>
             <a href="opensource.html">Open source</a>
             <a href="blog.html">Distill AI</a>
         </nav>
     </header>
     <main>
-        <div class="reel-section">
-            <div class="reel" aria-label="Research reel" role="group">
-                <div class="reel-stage">
-                    <video loop playsinline controls preload="none" poster="images/research-reel.jpg?v=12"
-                           src="videos/research-reel.mp4?v=42" aria-label="Yunlong Song’s robotics research reel. His CoRL talk and PhD defense introduce drone racing, obstacle avoidance, Flightmare, Agilicious, quadrupeds, swarms, pendulum control, Eno and a two-handed Rubik’s Cube solve.">
-                        <a href="videos/research-reel.mp4?v=42">Watch the research reel</a>
-                    </video>
-                    <button type="button" class="reel-play" aria-label="Play video" aria-keyshortcuts="Space" hidden>
-                        <svg width="40%" height="40%" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M6 3.8a1.3 1.3 0 0 1 2-1.1l13 8.2a1.3 1.3 0 0 1 0 2.2L8 21.3a1.3 1.3 0 0 1-2-1.1Z"/>
-                        </svg>
-                    </button>
+        <section class="bio" id="background" aria-labelledby="name">
+            <div class="identity">
+                <img src="images/me.jpg" width="100" height="100" alt="Yunlong Song">
+                <div class="nameplate">
+                    <h1 id="name">Yunlong Song <span lang="zh">宋运龙</span></h1>
+                    <p>Founding Research Scientist at <a href="https://genesis-ai.company/">Genesis&nbsp;AI</a></p>
                 </div>
-                <div class="reel-controls">
-                    <button type="button" id="playback" aria-keyshortcuts="Space">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path class="pause-icon" d="M5 3h5v18H5zm9 0h5v18h-5z"/>
-                            <path class="play-icon" d="M5 3v18l16-9z"/>
-                        </svg>
-                        <span>Pause</span>
-                    </button>
-                    <button type="button" id="sound" aria-label="Mute">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M2 9h4l6-5v16l-6-5H2z"/>
-                            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                                <path class="sound-on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/>
-                                <path class="sound-off" d="m16 9 6 6m0-6-6 6"/>
-                            </g>
-                        </svg>
-                    </button>
+                <div class="social">
+                    <a href="https://scholar.google.com/citations?user=EzAXL9QAAAAJ&amp;hl=en">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8.5 12 3l11 5.5L12 14zM5 12.5V17a12 12 0 0 0 14 0v-4.5L12 16zM21 11.5v7h1.5v-8.3z"/></svg>
+                        Google Scholar
+                    </a>
+                    <a href="https://github.com/yun-long">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.15c-3.24.7-3.93-1.39-3.93-1.39-.53-1.34-1.29-1.7-1.29-1.7-1.05-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.26 3.38.96.1-.76.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.8 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.61.23 2.79.11 3.08a4.49 4.49 0 0 1 1.2 3.12c0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+                        GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/yunlong-song-a80baa124">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 1.5h16A2.5 2.5 0 0 1 22.5 4v16a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 20V4A2.5 2.5 0 0 1 4 1.5ZM5 9h3v10H5zM4.7 6a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 0 0-3.6 0Zm5.6 3h3v1.35c.44-.83 1.4-1.62 2.96-1.62 3.05 0 3.54 2.01 3.54 4.65V19h-3.1v-5c0-1.2-.1-2.6-1.6-2.6-1.58 0-1.7 1.4-1.7 2.6v5h-3.1z"/></svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://x.com/realyunlong" aria-label="X">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1.5 2h6.3l5.4 7.3L19.6 2H22l-7.7 8.7 8.2 11.2h-6.3l-5.8-7.84L3.55 22H1.1l8.2-9.45zm3.4 1.7 12.2 16.5h2L6.95 3.7z"/></svg>
+                    </a>
                 </div>
-                <button type="button" id="close-reel" aria-label="Close video" aria-keyshortcuts="Escape" title="Close video (Esc)">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                </button>
             </div>
-        </div>
-        <p class="explore"><a href="project.html">Explore the full demos →</a></p>
-        <article>
-            <h2>About me</h2>
-            <p>I build robot foundation models for dexterous manipulation at Genesis AI.
-                My current work spans large-scale reinforcement learning and multimodal policy learning.
-                My background includes optimal control, numerical optimization, differentiable
-                    simulation, and representation learning.
-                    I have hands-on experience with a range of robotic platforms, including the
-                    <a href="images/furuta.jpg">Furuta Pendulum</a>,
-                    <a href="images/wam_da.jpg">Barrett WAM Arm</a>,
-                    <a href="images/drone.jpg">high-performance FPV
-                    drone</a>, and <a href="images/mit_cheetah.jpg">MIT Mini Cheetah</a>.</p>
-            <p>I led the development of the first autonomous racing drone to beat human champions using reinforcement learning and the first general-purpose bimanual robotic system that can solve a Rubik’s Cube.</p>
-            <p>I was awarded the <a href="https://www.snf.ch/en/m1NtWp4nTELQixlu/funding/horizon-europe-swiss-postdoctoral-fellowships">SNSF Swiss Postdoctoral Fellowship (SPF)</a>
-                for a postdoctoral position at MIT.
-                I completed my PhD under <a href="https://rpg.ifi.uzh.ch/people_scaramuzza.html">Prof. Davide Scaramuzza</a>
-                at the <a href="https://rpg.ifi.uzh.ch/">Robotics and Perception Group</a>,
-                part of the Department of Informatics and the Department of Neuroinformatics
-                (<a href="https://www.uzh.ch/en.html">University of Zurich</a> and
-                <a href="https://ethz.ch/en.html">ETH Zurich</a>).
-                During my PhD, I had a research stay at the <a href="https://biomimetics.mit.edu/people">MIT Biomimetic Robotics Lab</a>
-                working with <a href="https://en.wikipedia.org/wiki/Sangbae_Kim">Prof. Sangbae Kim</a>.
-                Earlier, I earned my Master's at <a href="https://www.tu-darmstadt.de/">TU Darmstadt</a> under
-                <a href="https://www.ias.informatik.tu-darmstadt.de/Member/JanPeters">Prof. Jan Peters</a>,
-                focusing on reinforcement learning.</p>
-            <p>The road has taken me from <a href="images/about/home.jpg">a beautiful farming village in southern China</a> through
-                Shenzhen, Shanghai, Darmstadt, Frankfurt, Berlin, Zurich, Pittsburgh, Boston, and now the San Francisco Bay Area.</p>
-        </article>
-        <div id="papers">
-            <section class="publications">
-                <h2>Selected Publications</h2>
-                <ul>
-                    <li id="gene">
-                        <div class="publication-details">
-                          <strong>GENE-26.5: Advancing Robotic Manipulation to Human Level</strong>
-                          <div class="publication-authors">
-                            Genesis AI Team
-                          </div>
-                          <div class="publication-venue-links">
-                            <span class="publication-venue">Genesis AI Blog, 2026</span>
-                            <span class="paper-links">
-                                <a href="https://www.genesis.ai/blog/gene-26-5-advancing-robotic-manipulation-to-human-level">Blog</a>
-                            </span>
-                          </div>
-                        </div>
-                    </li>
-
-                    <li>
-                        <div class="publication-details">
-                          <strong>Learning Vision-based Agile Flight via Differentiable Physics</strong>
-                          <div class="publication-authors">
-                            Y. Zhang*, Y. Hu*, Y. Song*, D. Zou and W. Lin
-                          </div>
-                          <div class="publication-venue-links">
-                            <span class="publication-venue"><strong>Nature</strong> Machine Intelligence, 2025</span>
-                            <span class="paper-links">
-                                <a href="https://www.nature.com/articles/s42256-025-01048-0">PDF</a>
-                                <a href="https://youtu.be/LKg9hJqc2cc">Video</a>
-                            </span>
-                          </div>
-                        </div>
-                    </li>
-
-                    <li id="locomotion-paper">
-                        <div class="publication-details">
-                          <strong>Learning Quadruped Locomotion Using Differentiable Simulation</strong>
-                          <div class="publication-authors">
-                              Y. Song, S. Kim, and D. Scaramuzza
-                          </div>
-                          <div class="publication-venue-links">
-                            <span class="publication-venue">CoRL (<a href="https://youtu.be/4dsS1jaLsn8">oral presentation</a>), 2024</span>
-                            <span class="paper-links">
-                                <a href="https://openreview.net/forum?id=XopATjibyz">PDF</a>
-                                <a href="https://youtu.be/weNq_w715xM">Video</a>
-                            </span>
-                          </div>
-                        </div>
-                    </li>
-                    <!--  -->
-                    <li id="racing-paper">
-                        <div class="publication-details">
-                            <strong>Reaching the Limit in Autonomous Racing: Optimal Control Versus Reinforcement Learning</strong>
-                            <div class="publication-authors">
-                                Y. Song, A. Romero, M. Müller, V. Koltun, and D. Scaramuzza
-                            </div>
-                            <div class="publication-venue-links">
-                                <span class="publication-venue"><strong>Science</strong> Robotics (featured on the <a href="images/scirobotics_cover.jpg">Cover</a>), 2023</span>
-                                <span class="paper-links">
-                                    <a href="https://www.science.org/stoken/author-tokens/ST-1485/full">PDF</a>
-                                    <a href="https://youtu.be/HGULBBAo5lA">Video</a>
-                                </span>
-                            </div>
-                        </div>
-                    </li>
-                    <!--  -->
-                    <li>
-
-                        <div class="publication-details">
-                            <strong>Agilicious: Open-Source and Open-Hardware Agile Quadrotor for Vision-Based Flight</strong>
-                            <div class="publication-authors">
-                                P. Foehn, E. Kaufmann, A. Romero, R. Penicka, S. Sun, L. Bauersfeld, T. Laengle, G. Cioffi, Y. Song, A. Loquercio, and D. Scaramuzza
-                            </div>
-                            <div class="publication-venue-links">
-                                <span class="publication-venue"><strong>Science</strong> Robotics, 2022</span>
-                                <span class="paper-links">
-                                    <a href="https://rpg.ifi.uzh.ch/docs/ScienceRobotics22_Foehn.pdf">PDF</a>
-                                    <a href="project.html#agilicious">3D animation</a>
-                                    <a href="https://github.com/uzh-rpg/agilicious">Code</a>
-                                </span>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="publication-details">
-                            <strong>Policy Search for Model Predictive Control for Agile Drone Flight</strong>
-                            <div class="publication-authors">
-                                Y. Song and D. Scaramuzza
-                            </div>
-                            <div class="publication-venue-links">
-                              <span class="publication-venue">IEEE T-RO, 2022</span>
-                              <span class="paper-links">
-                                  <a href="https://ieeexplore.ieee.org/abstract/document/9719129">PDF</a>
-                                  <a href="https://youtu.be/Qei7oGiEIxY">Video</a>
-                              </span>
-                            </div>
-                        </div>
-                    </li>
-                    <!--  -->
-                    <li>
-
-                        <div class="publication-details">
-                            <strong>Flightmare: A Flexible Quadrotor Simulator</strong>
-                            <div class="publication-authors">
-                                Y. Song, S. Naji, E. Kaufmann, A. Loquercio, D. Scaramuzza
-                            </div>
-                            <div class="publication-venue-links">
-                            <span class="publication-venue">CoRL 2020 (proceedings published in 2021)</span>
-                              <span class="paper-links">
-                                  <a href="https://proceedings.mlr.press/v155/song21a.html">PDF</a>
-                                  <a href="https://youtu.be/m9Mx1BCNGFU">Video</a>
-                              </span>
-                            </div>
-                        </div>
-                    </li>
-                    <!--  -->
-                    <li>
-
-                        <div class="publication-details">
-                            <strong>Learning High-level Policies for Model Predictive Control</strong>
-                            <div class="publication-authors">
-                                Y. Song and D. Scaramuzza
-                            </div>
-                            <div class="publication-venue-links">
-                              <span class="publication-venue">IROS, 2020 (my very first publication)</span>
-                              <span class="paper-links">
-                                  <a href="https://arxiv.org/abs/2007.10284">PDF</a>
-                                  <a href="https://youtu.be/2uQcRnp7yI0">Video</a>
-                              </span>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </section>
-
-            <hr>
-
-            <section class="publications">
-                <h2>Ph.D. Thesis</h2>
-                <ul>
-                    <li>
-                        <div class="publication-details">
-                          <strong>Learning Robot Control: From Reinforcement Learning to Differentiable Simulation</strong>
-                          <div class="publication-authors">
-                            Yunlong Song, 2024 (summa cum laude)
-                          </div>
-                          <div class="publication-venue-links">
-                            <span class="paper-links"> Links:
-                                <a href="https://www.zora.uzh.ch/id/eprint/277906/1/277906.pdf#page=19.89">PDF</a>
-                                <a href="https://youtu.be/DskNmbKzwf0?si=PYfEU-9RyGKbAZt2">PhD Defense</a>
-                            </span>
-                          </div>
-                          <div class="publication-venue-links">
-                            <span class="paper-links"> Committee:
-                                <a href="https://rpg.ifi.uzh.ch/people_scaramuzza.html">Davide Scaramuzza</a>
-                                <a href="https://rsl.ethz.ch/the-lab/people/person-detail.MTIxOTEx.TGlzdC8yNDQxLC0xNDI1MTk1NzM1.html">Marco Hutter</a>
-                                <a href="https://sites.google.com/view/riedmiller/home">Martin Riedmiller</a>
-                                <a href="https://yukezhu.me/">Yuke Zhu</a>
-                            </span>
-                          </div>
-                        </div>
-                    </li>
-
-                </ul>
-            </section>
-        </div>
+            <p>I build foundation models and systems for general-purpose robots. I led the development of the first
+                <a href="project.html#racing">autonomous racing drone</a> to beat human champions using reinforcement learning
+                and the first general-purpose <a href="project.html#cube">bimanual robot</a> to solve a Rubik’s Cube.</p>
+            <p>After my master’s with <a href="https://www.ias.informatik.tu-darmstadt.de/Member/JanPeters">Jan Peters</a>
+                at <a href="https://www.tu-darmstadt.de/">TU Darmstadt</a>, I earned my PhD at the
+                <a href="https://www.uzh.ch/en.html">University of Zurich</a> with
+                <a href="https://rpg.ifi.uzh.ch/people_scaramuzza.html">Davide Scaramuzza</a> in the
+                <a href="https://rpg.ifi.uzh.ch/">Robotics and Perception Group</a>, which is also affiliated with
+                <a href="https://ethz.ch/en.html">ETH&nbsp;Zurich</a>.
+                I worked on quadruped locomotion with <a href="https://en.wikipedia.org/wiki/Sangbae_Kim">Sangbae Kim</a>
+                at <a href="https://biomimetics.mit.edu/people">MIT</a> and received an
+                <a href="https://www.snf.ch/en/m1NtWp4nTELQixlu/funding/horizon-europe-swiss-postdoctoral-fellowships">SNSF Swiss Postdoctoral Fellowship</a>.</p>
+            <p>I grew up in <a href="images/about/home.jpg">a farming village in southern China</a> and now live in the San Francisco Bay Area.</p>
+        </section>
+        <figure class="film">
+            <div class="reel-section">
+                <div class="reel" aria-label="Research reel" role="group">
+                    <div class="reel-stage">
+                        <video loop playsinline controls preload="none" poster="images/research-reel.jpg?v=12"
+                               src="videos/research-reel.mp4?v=42" aria-label="Yunlong Song’s robotics research reel. His CoRL talk and PhD defense introduce drone racing, obstacle avoidance, Flightmare, Agilicious, quadrupeds, swarms, pendulum control, Eno and a two-handed Rubik’s Cube solve.">
+                            <a href="videos/research-reel.mp4?v=42">Watch the research reel</a>
+                        </video>
+                        <button type="button" class="reel-play" aria-label="Play video" aria-keyshortcuts="Space" hidden>
+                            <svg width="40%" height="40%" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M6 3.8a1.3 1.3 0 0 1 2-1.1l13 8.2a1.3 1.3 0 0 1 0 2.2L8 21.3a1.3 1.3 0 0 1-2-1.1Z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="reel-controls">
+                        <button type="button" id="playback" aria-keyshortcuts="Space">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path class="pause-icon" d="M5 3h5v18H5zm9 0h5v18h-5z"/>
+                                <path class="play-icon" d="M5 3v18l16-9z"/>
+                            </svg>
+                            <span>Pause</span>
+                        </button>
+                        <button type="button" id="sound" aria-label="Mute">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 9h4l6-5v16l-6-5H2z"/>
+                                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                    <path class="sound-on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/>
+                                    <path class="sound-off" d="m16 9 6 6m0-6-6 6"/>
+                                </g>
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="button" id="close-reel" aria-label="Close video" aria-keyshortcuts="Escape" title="Close video (Esc)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <figcaption>
+                <a href="project.html">Explore research <span aria-hidden="true">→</span></a>
+            </figcaption>
+        </figure>
     </main>
+    <footer class="site-footer">
+        <span>© Yunlong Song</span>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
     <script>
         const reel = document.querySelector('.reel video');
         const playButton = document.querySelector('.reel-play');
         const toggle = document.querySelector('#playback');
         const sound = document.querySelector('#sound');
         const motion = matchMedia('(prefers-reduced-motion: reduce)');
-        const demos = ['cube', 'racing', 'agilicious', 'swarm', 'locomotion'];
-        function openLinkedDemo() {
-            if (demos.includes(location.hash.slice(1))) {
+        // Keep links to the old homepage sections working.
+        const researchLinks = [
+            'papers', 'papers-title', 'gene', 'locomotion-paper', 'racing-paper', 'thesis-title',
+            'cube', 'racing', 'agilicious', 'swarm', 'locomotion'
+        ];
+        function openLinkedResearch() {
+            if (researchLinks.includes(location.hash.slice(1))) {
                 location.replace('project.html' + location.hash);
             }
         }
-        openLinkedDemo();
-        window.addEventListener('hashchange', openLinkedDemo);
+        openLinkedResearch();
+        window.addEventListener('hashchange', openLinkedResearch);
 
         const player = reel.closest('.reel');
         const stage = reel.closest('.reel-stage');
         const frame = player.parentElement;
         const closeButton = document.querySelector('#close-reel');
-        const background = document.querySelectorAll('body > header, main > :not(.reel-section)');
+        const background = document.querySelectorAll('body > header, body > footer, .bio, .film figcaption');
         let expanded = false;
         let closing = false;
 
