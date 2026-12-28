@@ -99,7 +99,7 @@ h2 {
 .reel button svg { display: block; margin: auto; fill: currentColor; }
 .reel .reel-play {
     position: absolute;
-    top: 72%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: clamp(54px, 8vw, 80px);
