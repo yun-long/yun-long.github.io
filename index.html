@@ -2,51 +2,66 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Yunlong Song</title>
+    <title>Yunlong Song | Robotics Research</title>
+    <meta name="description" content="Yunlong Song’s robotics research, demos and publications on dexterous manipulation, autonomous flight and reinforcement learning.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="style.css?v=20260507-5">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Font Awesome for modern icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts for academic typography -->
-    <!-- <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet"> -->
+    <link rel="stylesheet" href="home.css?v=6">
 </head>
 <body>
-    <div class="container">
-        <div class="sidebar">
-            <div class="profile-image-container">
-                <img src="images/me.jpg" alt="Yunlong Song" class="profile-image">
+    <header>
+        <img src="images/me.jpg" alt="Yunlong Song">
+        <div>
+            <h1>Yunlong Song <span lang="zh">宋运龙</span></h1>
+            Founding Research Scientist at <a href="https://genesis-ai.company/">Genesis&nbsp;AI</a>
+            <div class="social">
+                <a href="https://scholar.google.com/citations?user=EzAXL9QAAAAJ&hl=en">Google Scholar</a>
+                <a href="https://x.com/realyunlong">X</a>
+                <a href="https://github.com/yun-long">GitHub</a>
+                <a href="https://www.linkedin.com/in/yunlong-song-a80baa124">LinkedIn</a>
             </div>
-            <div class="sidebar-links">
-                <a href="https://scholar.google.com/citations?user=EzAXL9QAAAAJ&hl=en" title="Google Scholar">
-                    <i class="fas fa-graduation-cap"></i>
-                </a>
-                <a href="https://x.com/realyunlong" title="Twitter">
-                    <i class="fab fa-x-twitter"></i>
-                </a>
-                <a href="https://github.com/yun-long" title="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/yunlong-song-a80baa124" title="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-            </div>
-            <br>
-            <a href="index.html" title="Home">Home</a>
-            <br>
-            <a href="project.html" title="Projects">Research Projects</a>
-            <br>
-            <a href="opensource.html" title="OpenSource">Open-source Code</a>
-            <br>
-            <a href="blog.html" title="Distill AI">Distill AI</a>
         </div>
-
-        <div class="main-content">
-            <h1>Yunlong Song - 宋运龙</h1>
-            <section class="intro">
-              <p>
-                I am a Founding Research Scientist at <a href="https://genesis-ai.company/">Genesis AI</a>,
-                building robot foundation models for dexterous manipulation.
-                I was awarded the <a href="https://www.snf.ch/en/m1NtWp4nTELQixlu/funding/horizon-europe-swiss-postdoctoral-fellowships">SNSF Swiss Postdoctoral Fellowship (SPF)</a>
+        <nav aria-label="Main">
+            <a href="project.html">Projects</a>
+            <a href="#papers">Publications</a>
+            <a href="opensource.html">Open source</a>
+            <a href="blog.html">Distill AI</a>
+        </nav>
+    </header>
+    <main>
+        <div class="reel-section">
+            <div class="reel">
+                <div class="reel-stage">
+                    <video loop playsinline controls preload="none" poster="images/research-reel.jpg?v=12"
+                           src="videos/research-reel.mp4?v=41" aria-label="Yunlong Song’s robotics research reel. His CoRL talk and PhD defense introduce drone racing, obstacle avoidance, Flightmare, Agilicious, quadrupeds, swarms, pendulum control, Eno and a two-handed Rubik’s Cube solve.">
+                        <a href="videos/research-reel.mp4?v=41">Watch the research reel</a>
+                    </video>
+                    <button type="button" class="reel-play" aria-label="Play video" hidden>
+                        <svg width="40%" height="40%" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M6 3.8a1.3 1.3 0 0 1 2-1.1l13 8.2a1.3 1.3 0 0 1 0 2.2L8 21.3a1.3 1.3 0 0 1-2-1.1Z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="reel-controls">
+                    <button type="button" id="playback" hidden>Play</button>
+                    <button type="button" id="sound" hidden>Mute</button>
+                </div>
+            </div>
+            <p class="explore"><a href="project.html">Explore the full demos →</a></p>
+        </div>
+        <article>
+            <h2>About me</h2>
+            <p>I build robot foundation models for dexterous manipulation at Genesis AI.
+                My current work spans large-scale reinforcement learning and multimodal policy learning.
+                My background includes optimal control, numerical optimization, differentiable
+                    simulation, and representation learning.
+                    I have hands-on experience with a range of robotic platforms, including the
+                    <a href="images/furuta.jpg">Furuta Pendulum</a>,
+                    <a href="images/wam_da.jpg">Barrett WAM Arm</a>,
+                    <a href="images/drone.jpg">high-performance FPV
+                    drone</a>, and <a href="images/mit_cheetah.jpg">MIT Mini Cheetah</a>.</p>
+            <p>I led the development of the first autonomous racing drone to beat human champions using reinforcement learning and the first general-purpose bimanual robotic system that can solve a Rubik’s Cube.</p>
+            <p>I was awarded the <a href="https://www.snf.ch/en/m1NtWp4nTELQixlu/funding/horizon-europe-swiss-postdoctoral-fellowships">SNSF Swiss Postdoctoral Fellowship (SPF)</a>
                 for a postdoctoral position at MIT.
                 I completed my PhD under <a href="https://rpg.ifi.uzh.ch/people_scaramuzza.html">Prof. Davide Scaramuzza</a>
                 at the <a href="https://rpg.ifi.uzh.ch/">Robotics and Perception Group</a>,
@@ -57,56 +72,15 @@
                 working with <a href="https://en.wikipedia.org/wiki/Sangbae_Kim">Prof. Sangbae Kim</a>.
                 Earlier, I earned my Master's at <a href="https://www.tu-darmstadt.de/">TU Darmstadt</a> under
                 <a href="https://www.ias.informatik.tu-darmstadt.de/Member/JanPeters">Prof. Jan Peters</a>,
-                focusing on reinforcement learning.
-                The road has taken me from <a href="images/about/home.jpg">a beautiful farming village in southern China</a> through
-                Shenzhen, Shanghai, Darmstadt, Frankfurt, Berlin, Zurich, Pittsburgh, Boston, and now the San Francisco Bay Area.
-              </p>
-
-            </section>
-
-            <hr>
-
-            <section class="research-interests">
-                <h3>Research Interests</h3>
-                <p>
-                    My research focuses on developing robot learning systems capable of
-                    understanding, reasoning, learning, and acting in complex
-                    real-world scenarios. I specialize in reinforcement learning
-                    and robot foundation models, with broader experience spanning
-                    optimal control, numerical optimization, differentiable
-                    simulation, and representation learning.
-                    I have hands-on experience with a range of robotic platforms, including the
-                    <span class="platform-image"
-                    data-image="images/furuta.jpg">Furuta Pendulum</span>,
-                    <span class="platform-image"
-                    data-image="images/wam_da.jpg">Barrett WAM Arm</span>,
-                    <span class="platform-image"
-                    data-image="images/drone.jpg">high-performance FPV
-                    drone</span>, and <span class="platform-image"
-                    data-image="images/mit_cheetah.jpg">MIT Mini Cheetah</span>.
-                    I led the development of the <a href="videos/drone_racing.mp4">first autonomous racing drone to beat human champions</a> using reinforcement learning and the first general-purpose bimanual robotic system that can solve a Rubik's Cube.
-                </p>
-                <figure class="hero-video">
-                    <video controls loop playsinline preload="metadata">
-                        <source src="videos/rubik_web_crop.mp4" type="video/mp4">
-                    </video>
-                    <figcaption>First general-purpose bimanual robotic system solving a Rubik's Cube. Genesis AI, 2026.</figcaption>
-                </figure>
-                <p>My current focuses are:</p>
-                <ul>
-                    <li>Robot Foundation Models and Systems</li>
-                    <li>Large-scale Reinforcement Learning</li>
-                    <li>Multimodal Policy Learning</li>
-                    <li>Dexterous Manipulation</li>
-                </ul>
-            </section>
-
-            <hr>
-
+                focusing on reinforcement learning.</p>
+            <p>The road has taken me from <a href="images/about/home.jpg">a beautiful farming village in southern China</a> through
+                Shenzhen, Shanghai, Darmstadt, Frankfurt, Berlin, Zurich, Pittsburgh, Boston, and now the San Francisco Bay Area.</p>
+        </article>
+        <div id="papers">
             <section class="publications">
-                <h3>Selected Publications</h3>
+                <h2>Selected Publications</h2>
                 <ul>
-                    <li>
+                    <li id="gene">
                         <div class="publication-details">
                           <strong>GENE-26.5: Advancing Robotic Manipulation to Human Level</strong>
                           <div class="publication-authors">
@@ -137,7 +111,7 @@
                         </div>
                     </li>
 
-                    <li>
+                    <li id="locomotion-paper">
                         <div class="publication-details">
                           <strong>Learning Quadruped Locomotion Using Differentiable Simulation</strong>
                           <div class="publication-authors">
@@ -153,7 +127,7 @@
                         </div>
                     </li>
                     <!--  -->
-                    <li>
+                    <li id="racing-paper">
                         <div class="publication-details">
                             <strong>Reaching the Limit in Autonomous Racing: Optimal Control Versus Reinforcement Learning</strong>
                             <div class="publication-authors">
@@ -171,6 +145,22 @@
                     <!--  -->
                     <li>
 
+                        <div class="publication-details">
+                            <strong>Agilicious: Open-Source and Open-Hardware Agile Quadrotor for Vision-Based Flight</strong>
+                            <div class="publication-authors">
+                                P. Foehn, E. Kaufmann, A. Romero, R. Penicka, S. Sun, L. Bauersfeld, T. Laengle, G. Cioffi, Y. Song, A. Loquercio, and D. Scaramuzza
+                            </div>
+                            <div class="publication-venue-links">
+                                <span class="publication-venue"><strong>Science</strong> Robotics, 2022</span>
+                                <span class="paper-links">
+                                    <a href="https://rpg.ifi.uzh.ch/docs/ScienceRobotics22_Foehn.pdf">PDF</a>
+                                    <a href="project.html#agilicious">3D animation</a>
+                                    <a href="https://github.com/uzh-rpg/agilicious">Code</a>
+                                </span>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
                         <div class="publication-details">
                             <strong>Policy Search for Model Predictive Control for Agile Drone Flight</strong>
                             <div class="publication-authors">
@@ -194,7 +184,7 @@
                                 Y. Song, S. Naji, E. Kaufmann, A. Loquercio, D. Scaramuzza
                             </div>
                             <div class="publication-venue-links">
-                            <span class="publication-venue">CoRL, 2021</span>
+                            <span class="publication-venue">CoRL 2020 (proceedings published in 2021)</span>
                               <span class="paper-links">
                                   <a href="https://proceedings.mlr.press/v155/song21a.html">PDF</a>
                                   <a href="https://youtu.be/m9Mx1BCNGFU">Video</a>
@@ -211,7 +201,7 @@
                                 Y. Song and D. Scaramuzza
                             </div>
                             <div class="publication-venue-links">
-                              <span class="publication-venue">IRSO, 2020 (my very first publication)</span>
+                              <span class="publication-venue">IROS, 2020 (my very first publication)</span>
                               <span class="paper-links">
                                   <a href="https://arxiv.org/abs/2007.10284">PDF</a>
                                   <a href="https://youtu.be/2uQcRnp7yI0">Video</a>
@@ -225,7 +215,7 @@
             <hr>
 
             <section class="publications">
-                <h3>Ph.D. Thesis</h3>
+                <h2>Ph.D. Thesis</h2>
                 <ul>
                     <li>
                         <div class="publication-details">
@@ -246,78 +236,59 @@
                                 <a href="https://sites.google.com/view/riedmiller/home">Martin Riedmiller</a>
                                 <a href="https://yukezhu.me/">Yuke Zhu</a>
                             </span>
+                          </div>
                         </div>
                     </li>
 
                 </ul>
             </section>
-
-
         </div>
-    </div>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="modal">
-        <span class="close-modal">&times;</span>
-        <img class="modal-content" id="modalImage">
-    </div>
-
+    </main>
     <script>
-    function toggleDescription(element) {
-                // Prevent default link behavior
-                event.preventDefault();
-
-                // Find the description div
-                const description = element.closest('.project-item').querySelector('.project-description');
-                const toggleIcon = element.querySelector('.toggle-icon');
-
-                // Toggle visibility
-                if (description.style.display === 'none') {
-                    description.style.display = 'block';
-                    toggleIcon.textContent = '▲';
-                } else {
-                    description.style.display = 'none';
-                    toggleIcon.textContent = '▼';
-                }
+        const reel = document.querySelector('.reel video');
+        const playButton = document.querySelector('.reel-play');
+        const toggle = document.querySelector('#playback');
+        const sound = document.querySelector('#sound');
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        const demos = ['cube', 'racing', 'agilicious', 'swarm', 'locomotion'];
+        function openLinkedDemo() {
+            if (demos.includes(location.hash.slice(1))) {
+                location.replace('project.html' + location.hash);
             }
+        }
+        openLinkedDemo();
+        window.addEventListener('hashchange', openLinkedDemo);
 
-            // On page load, set all project descriptions to be visible by default
-            document.addEventListener('DOMContentLoaded', function() {
-                const projectDescriptions = document.querySelectorAll('.project-description');
-                const toggleIcons = document.querySelectorAll('.toggle-icon');
-                const platformImages = document.querySelectorAll('.platform-image');
-                const modal = document.getElementById('imageModal');
-                const modalImage = document.getElementById('modalImage');
-                const closeModal = document.querySelector('.close-modal');
+        function updateControl() {
+            playButton.hidden = !reel.paused;
+            toggle.textContent = reel.paused ? 'Play' : 'Pause';
+            toggle.setAttribute('aria-label', toggle.textContent + ' research reel');
+            sound.textContent = reel.muted ? 'Unmute' : 'Mute';
+        }
 
-                projectDescriptions.forEach(description => {
-                    description.style.display = 'block';
-                });
+        function playReel() {
+            reel.play().catch(updateControl);
+        }
 
-                toggleIcons.forEach(icon => {
-                    icon.textContent = '▲';
-                });
-
-                // Image Modal Logic
-                platformImages.forEach(platform => {
-                    platform.addEventListener('click', function() {
-                        const imageName = this.getAttribute('data-image');
-                        modalImage.src = imageName;
-                        modal.style.display = 'flex';
-                    });
-                });
-
-                closeModal.onclick = function() {
-                    modal.style.display = 'none';
-                }
-
-                window.onclick = function(event) {
-                    if (event.target === modal) {
-                        modal.style.display = 'none';
-                    }
-                }
-            });
+        reel.controls = false;
+        toggle.hidden = false;
+        sound.hidden = false;
+        sound.addEventListener('click', () => {
+            reel.muted = !reel.muted;
+        });
+        reel.addEventListener('volumechange', updateControl);
+        updateControl();
+        reel.addEventListener('play', updateControl);
+        reel.addEventListener('pause', updateControl);
+        playButton.addEventListener('click', () => {
+            toggle.focus({ preventScroll: true });
+            playReel();
+        });
+        toggle.addEventListener('click', () => reel.paused ? playReel() : reel.pause());
+        motion.addEventListener('change', () => {
+            if (motion.matches) reel.pause();
+        });
+        if (!motion.matches && !navigator.connection?.saveData) playReel();
     </script>
-
 </body>
 </html>

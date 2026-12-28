@@ -47,10 +47,57 @@
             </p>
           <div class="project-list">
 
-              <div class="project-item">
+              <div class="project-item" id="cube">
                   <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this)">
-                          Model-based RL for Perceptive Quadrupedal Locomotion
+                      <a href="#cube" class="project-title" onclick="toggleDescription(this, event)">
+                          Dexterous manipulation <span class="toggle-icon">▼</span>
+                      </a>
+                  </div>
+                  <div class="project-description">
+                      <p>Two robotic hands solve a Rubik’s Cube at Genesis AI. <a href="index.html#gene">Read the report</a></p>
+                      <video class="project-video" controls playsinline preload="none" aria-label="Dexterous manipulation"
+                             poster="images/rubik_web_crop.jpg" src="videos/rubik_web_crop.mp4"></video>
+                  </div>
+              </div>
+
+              <div class="project-item" id="racing">
+                  <div class="project-header">
+                      <a href="#racing" class="project-title" onclick="toggleDescription(this, event)">
+                          Superhuman Drone Racing <span class="toggle-icon">▼</span>
+                      </a>
+                  </div>
+                  <div class="project-description">
+                      <p>A racing drone trained with reinforcement learning competes against human champions. <a href="index.html#racing-paper">Related paper</a></p>
+                      <video class="project-video" controls playsinline preload="none" aria-label="Superhuman Drone Racing"
+                             poster="images/drone_racing.jpg" src="videos/drone_racing.mp4"></video>
+                  </div>
+              </div>
+
+              <div class="project-item" id="agilicious">
+                  <div class="project-header">
+                      <a href="#agilicious" class="project-title" onclick="toggleDescription(this, event)">
+                          Agilicious <span class="toggle-icon">▼</span>
+                      </a>
+                  </div>
+                  <div class="project-description">
+                      <div class="video-text-container">
+                          <p>Agilicious combines open hardware and software for agile drone flight. This 3D animation shows how the vision sensor, onboard computer, flight controller and motors fit together.
+                              <a href="https://doi.org/10.1126/scirobotics.abl6259">Science Robotics, 2022</a> ·
+                              <a href="https://github.com/uzh-rpg/agilicious">Source code</a>
+                          </p>
+                          <video class="project-video" controls playsinline preload="none"
+                                 aria-label="Agilicious quadrotor assembly, with labeled views of its propulsion, computing, sensing and power components"
+                                 poster="images/agilicious.jpg" width="3840" height="2160" src="videos/agilicious.mp4">
+                              <a href="videos/agilicious.mp4">Watch the Agilicious assembly animation</a>
+                          </video>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="project-item" id="swarm">
+                  <div class="project-header">
+                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
+                          Differentiable simulation for quadruped control
                           <span class="toggle-icon">▼</span>
                       </a>
                   </div>
@@ -69,7 +116,7 @@
                             behaviors such as predictive avoidance, right-side yielding, pausing at bottlenecks,
                             and wall following.
                           </p>
-                          <video class="project-video" autoplay loop muted playsinline>
+                          <video class="project-video" controls muted playsinline preload="none" poster="images/perceptive_web.jpg" width="1280" style="height:auto;aspect-ratio:16/9">
                               <source src="videos/perceptive_web.mp4" type="video/mp4">
                           </video>
                   </div>
@@ -77,8 +124,8 @@
 
               <div class="project-item">
                   <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this)">
-                          Pixel-to-Action Control
+                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
+                          Vision-based obstacle avoidance
                           <span class="toggle-icon">▼</span>
                       </a>
                   </div>
@@ -122,7 +169,7 @@
 
               <div class="project-item">
                   <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this)">
+                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
                           Reaching the Limit in Autonomous Drone Racing
                           <span class="toggle-icon">▼</span>
                       </a>
@@ -145,14 +192,19 @@
                           <video class="project-video" autoplay loop muted playsinline>
                               <source src="videos/splits.mp4" type="video/mp4">
                           </video>
+                          <h3 id="rl-training">Drone Racing: RL Training</h3>
+                          <p>Watch the simulated flight paths change over 400 iterations of reinforcement learning.</p>
+                          <video class="project-video" controls muted playsinline preload="none"
+                                 aria-labelledby="rl-training" poster="images/rl-training.jpg"
+                                 src="videos/RL-Training.mp4"></video>
                       <!-- </div> -->
                   </div>
               </div>
 
 
-              <div class="project-item">
+              <div class="project-item" id="locomotion">
                   <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this)">
+                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
                           Quadruped Locomotion
                           <span class="toggle-icon">▼</span>
                       </a>
@@ -173,7 +225,7 @@
                               work proposes a new differentiable simulation
                               framework to overcome these challenges.
                           </p>
-                          <video class="project-video project-video-small" autoplay loop muted playsinline>
+                          <video class="project-video project-video-small" controls muted playsinline preload="none" poster="images/locomotion-preview.jpg" width="1280" style="height:auto;aspect-ratio:16/9">
                               <source src="videos/cheetah.mp4" type="video/mp4">
                           </video>
                       </div>
@@ -183,7 +235,7 @@
 
               <div class="project-item">
                   <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this)">
+                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
                           Optimal Control for Agile Flight
                           <span class="toggle-icon">▼</span>
                       </a>
@@ -210,7 +262,7 @@
 
               <div class="project-item">
                   <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this)">
+                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
                           Building Superhuman Game Agent for Gran Turismo Sport
                           <span class="toggle-icon">▼</span>
                       </a>
@@ -236,7 +288,7 @@
 
               <div class="project-item">
                   <div class="project-header">
-                      <a href="#" class="project-title" onclick="toggleDescription(this)">
+                      <a href="#" class="project-title" onclick="toggleDescription(this, event)">
                           Real-world Reinforcement Learning for Inverted Pendulum
                           <span class="toggle-icon">▼</span>
                       </a>
@@ -266,7 +318,7 @@
         </section>
     </div>
     <script>
-    function toggleDescription(element) {
+    function toggleDescription(element, event) {
         // Prevent default link behavior
         event.preventDefault();
 

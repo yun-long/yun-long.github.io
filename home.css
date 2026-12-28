@@ -1,0 +1,170 @@
+:root {
+    --color-bg: #faf9f5;
+    --color-link: #00645e;
+    --color-link-visited: #00645e;
+    --color-link-hover: #003b36;
+    --color-border: #dadbd3;
+    font-size: 16px;
+}
+
+body {
+    padding-bottom: 4rem;
+    height: auto;
+    font-size: 1rem;
+}
+
+header, header nav, .social {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+    font: 500 .93rem/1.5 var(--font-sans);
+}
+
+header {
+    max-width: 1100px;
+    margin: auto;
+    padding: 1.7rem 5vw;
+    border-bottom: 1px solid var(--color-border);
+}
+
+header img {
+    width: 108px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+h1 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    margin: 0 0 .25rem;
+}
+
+h1 span {
+    font-size: .58em;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.social {
+    margin-top: .6rem;
+    gap: 1rem;
+    font-size: .84rem;
+}
+
+header nav {
+    margin-left: auto;
+}
+
+nav a {
+    color: var(--color-text) !important;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin: 2rem 0 1.25rem;
+}
+
+.reel { position: relative; background: #111; }
+.reel-stage { position: relative; width: 100%; }
+.reel video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+.reel-controls {
+    display: flex;
+    gap: 8px;
+    position: absolute;
+    right: 5%;
+    bottom: 5%;
+}
+.reel button {
+    min-width: 76px;
+    min-height: 44px;
+    border-radius: 24px;
+    border: 1px solid #ffffff80;
+    color: white;
+    background: #000a;
+    cursor: pointer;
+    font: 500 .9rem var(--font-sans);
+}
+.reel button:hover { background: #000; }
+.reel button:focus-visible { outline-color: white; }
+.reel .reel-play {
+    position: absolute;
+    top: 72%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(56px, 7vw, 86px);
+    min-width: 0;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+    background: #101315bc;
+    color: white;
+    box-shadow: 0 3px 16px #0003;
+}
+.reel-play svg { display: block; margin: auto; }
+.reel .reel-play:hover { background: #003b36; }
+.explore { text-align: center; font: 500 .95rem var(--font-sans); }
+
+article, #papers {
+    width: 90%;
+    max-width: 810px;
+    margin: 3rem auto;
+    line-height: 1.7;
+}
+
+article, .publications {
+    border-top: 1px solid var(--color-border);
+}
+
+article a { text-decoration: underline; text-underline-offset: .18em; }
+.publication-venue-links { white-space: normal; }
+.publication-venue-links .paper-links { margin-left: 0; display: block; }
+:focus-visible { outline: 3px solid var(--color-link); outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+    header nav { width: 100%; }
+}
+
+@media (max-width: 760px) {
+    .reel-section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: .65rem 5vw;
+    }
+    .reel { display: contents; }
+    .reel video { background: #111; }
+    .reel-controls { position: static; }
+    .reel-controls button {
+        min-width: 70px;
+        font-size: .85rem;
+        background: transparent;
+        border-color: var(--color-border);
+        color: var(--color-text);
+    }
+    .reel-controls button:hover { background: #e7efeb; }
+    .reel-controls button:focus-visible { outline-color: var(--color-link); }
+    .explore { margin: 0; font-size: .86rem; }
+}
+
+@media (max-width: 600px) {
+    header { padding: 1.4rem 5vw; gap: 1rem; font-size: .84rem; }
+    header img { width: 18vw; }
+    header div { flex: 1; }
+    header nav, .social { gap: .55rem; justify-content: space-between; font-size: .8rem; }
+    h2 { font-size: 1.5rem; margin: 1.35rem 0 1rem; }
+    article, #papers { margin: 2rem auto; }
+}
+
+.publications li:target {
+    background: #e7efeb;
+    box-shadow: 0 0 0 10px #e7efeb;
+    scroll-margin-top: 3rem;
+}
