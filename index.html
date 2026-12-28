@@ -6,7 +6,7 @@
     <meta name="description" content="Yunlong Song’s robotics research, demos and publications on dexterous manipulation, autonomous flight and reinforcement learning.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="style.css?v=20260507-5">
-    <link rel="stylesheet" href="home.css?v=6">
+    <link rel="stylesheet" href="home.css?v=7">
 </head>
 <body>
     <header>
@@ -30,25 +30,44 @@
     </header>
     <main>
         <div class="reel-section">
-            <div class="reel">
+            <div class="reel" aria-label="Research reel" role="group">
                 <div class="reel-stage">
                     <video loop playsinline controls preload="none" poster="images/research-reel.jpg?v=12"
                            src="videos/research-reel.mp4?v=42" aria-label="Yunlong Song’s robotics research reel. His CoRL talk and PhD defense introduce drone racing, obstacle avoidance, Flightmare, Agilicious, quadrupeds, swarms, pendulum control, Eno and a two-handed Rubik’s Cube solve.">
                         <a href="videos/research-reel.mp4?v=42">Watch the research reel</a>
                     </video>
-                    <button type="button" class="reel-play" aria-label="Play video" hidden>
+                    <button type="button" class="reel-play" aria-label="Play video" aria-keyshortcuts="Space" hidden>
                         <svg width="40%" height="40%" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M6 3.8a1.3 1.3 0 0 1 2-1.1l13 8.2a1.3 1.3 0 0 1 0 2.2L8 21.3a1.3 1.3 0 0 1-2-1.1Z"/>
                         </svg>
                     </button>
                 </div>
                 <div class="reel-controls">
-                    <button type="button" id="playback" hidden>Play</button>
-                    <button type="button" id="sound" hidden>Mute</button>
+                    <button type="button" id="playback" aria-keyshortcuts="Space">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path class="pause-icon" d="M5 3h5v18H5zm9 0h5v18h-5z"/>
+                            <path class="play-icon" d="M5 3v18l16-9z"/>
+                        </svg>
+                        <span>Pause</span>
+                    </button>
+                    <button type="button" id="sound" aria-label="Mute">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 9h4l6-5v16l-6-5H2z"/>
+                            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <path class="sound-on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/>
+                                <path class="sound-off" d="m16 9 6 6m0-6-6 6"/>
+                            </g>
+                        </svg>
+                    </button>
                 </div>
+                <button type="button" id="close-reel" aria-label="Close video" aria-keyshortcuts="Escape" title="Close video (Esc)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
             </div>
-            <p class="explore"><a href="project.html">Explore the full demos →</a></p>
         </div>
+        <p class="explore"><a href="project.html">Explore the full demos →</a></p>
         <article>
             <h2>About me</h2>
             <p>I build robot foundation models for dexterous manipulation at Genesis AI.
@@ -259,36 +278,116 @@
         openLinkedDemo();
         window.addEventListener('hashchange', openLinkedDemo);
 
-        function updateControl() {
-            playButton.hidden = !reel.paused;
-            toggle.textContent = reel.paused ? 'Play' : 'Pause';
-            toggle.setAttribute('aria-label', toggle.textContent + ' research reel');
-            sound.textContent = reel.muted ? 'Unmute' : 'Mute';
+        const player = reel.closest('.reel');
+        const stage = reel.closest('.reel-stage');
+        const frame = player.parentElement;
+        const closeButton = document.querySelector('#close-reel');
+        const background = document.querySelectorAll('body > header, main > :not(.reel-section)');
+        let expanded = false;
+        let closing = false;
+
+        function updateControls() {
+            const action = reel.paused ? 'Play' : 'Pause';
+            toggle.classList.toggle('paused', reel.paused);
+            toggle.querySelector('span').textContent = action;
+            toggle.setAttribute('aria-label', action + ' research reel');
+            sound.classList.toggle('muted', reel.muted);
+            sound.title = reel.muted ? 'Unmute' : 'Mute';
+            sound.setAttribute('aria-label', sound.title);
         }
 
-        function playReel() {
-            reel.play().catch(updateControl);
+        // The inline frame keeps its place in the page while the video expands.
+        function animateFrame(from, to, opening) {
+            if (motion.matches || !stage.animate) return;
+            const x = from.left + from.width / 2 - (to.left + to.width / 2);
+            const y = from.top + from.height / 2 - (to.top + to.height / 2);
+            const small = {
+                transform: `translate(${x}px, ${y}px) scale(${from.width / to.width})`,
+                borderRadius: '12px'
+            };
+            const timing = {
+                duration: opening ? 1650 : 500,
+                easing: 'cubic-bezier(.33, .04, .22, 1)',
+                direction: opening ? 'normal' : 'reverse'
+            };
+            player.animate([{backgroundColor: 'transparent'}, {backgroundColor: '#080a0c'}], timing);
+            return stage.animate([small, {transform: 'none', borderRadius: '0px'}], timing);
+        }
+
+        function expand() {
+            const start = frame.getBoundingClientRect();
+            expanded = true;
+            playButton.hidden = true;
+            document.documentElement.classList.add('reel-open');
+            player.classList.add('is-open');
+            player.setAttribute('role', 'dialog');
+            player.setAttribute('aria-modal', 'true');
+            background.forEach(element => element.inert = true);
+            toggle.focus({preventScroll: true});
+            animateFrame(start, stage.getBoundingClientRect(), true);
+        }
+
+        function closeReel() {
+            if (!expanded || closing) return;
+            closing = true;
+            reel.pause();
+            function restore() {
+                // A reversed opening can finish exactly at its first keyframe.
+                for (const animation of player.getAnimations?.({subtree: true}) || []) animation.cancel();
+                player.classList.remove('is-open');
+                player.setAttribute('role', 'group');
+                player.removeAttribute('aria-modal');
+                document.documentElement.classList.remove('reel-open');
+                background.forEach(element => element.inert = false);
+                playButton.hidden = false;
+                playButton.focus({preventScroll: true});
+                closing = expanded = false;
+            }
+            const opening = stage.getAnimations?.()[0];
+            if (opening) {
+                // Closing mid-transition should retrace the motion already shown.
+                for (const animation of [opening, ...player.getAnimations()]) animation.playbackRate = -3;
+                opening.finished.then(restore, restore);
+            } else {
+                const exit = animateFrame(frame.getBoundingClientRect(), stage.getBoundingClientRect(), false);
+                if (exit) exit.finished.then(restore, restore);
+                else restore();
+            }
+        }
+
+        function togglePlayback() {
+            if (closing) return;
+            if (!expanded) expand();
+            if (reel.paused) reel.play().catch(updateControls);
+            else reel.pause();
         }
 
         reel.controls = false;
-        toggle.hidden = false;
-        sound.hidden = false;
-        sound.addEventListener('click', () => {
-            reel.muted = !reel.muted;
+        playButton.hidden = false;
+        updateControls();
+        for (const event of ['play', 'pause', 'volumechange']) {
+            reel.addEventListener(event, updateControls);
+        }
+        player.addEventListener('click', event => {
+            if (event.target.closest('#close-reel')) closeReel();
+            else if (event.target.closest('#sound')) {
+                reel.muted = !reel.muted;
+                if (event.detail) toggle.focus({preventScroll: true});
+            } else togglePlayback();
         });
-        reel.addEventListener('volumechange', updateControl);
-        updateControl();
-        reel.addEventListener('play', updateControl);
-        reel.addEventListener('pause', updateControl);
-        playButton.addEventListener('click', () => {
-            toggle.focus({ preventScroll: true });
-            playReel();
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && expanded) {
+                event.preventDefault();
+                closeReel();
+                return;
+            }
+            if (event.code !== 'Space' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (event.target.isContentEditable || event.target.closest('input, textarea, select, a, button:not(#playback, .reel-play)')) return;
+            const bounds = frame.getBoundingClientRect();
+            if (!expanded && (bounds.bottom <= 0 || bounds.top >= innerHeight)) return;
+            event.preventDefault();
+            if (!event.repeat) togglePlayback();
         });
-        toggle.addEventListener('click', () => reel.paused ? playReel() : reel.pause());
-        motion.addEventListener('change', () => {
-            if (motion.matches) reel.pause();
-        });
-        if (!motion.matches && !navigator.connection?.saveData) playReel();
     </script>
 </body>
 </html>

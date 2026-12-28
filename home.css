@@ -66,50 +66,97 @@ h2 {
     margin: 2rem 0 1.25rem;
 }
 
-.reel { position: relative; background: #111; }
-.reel-stage { position: relative; width: 100%; }
-.reel video {
-    display: block;
+.reel-section {
+    width: min(90%, 810px);
+    max-width: 112svh;
+    aspect-ratio: 16 / 9;
+    margin: clamp(24px, 3vw, 44px) auto 0;
+}
+.reel { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.reel-stage {
+    position: relative;
+    overflow: hidden;
     width: 100%;
     aspect-ratio: 16 / 9;
-    object-fit: contain;
+    border-radius: 12px;
+    background: #101315;
+    box-shadow: 0 6px 22px #24282114;
 }
-.reel-controls {
-    display: flex;
-    gap: 8px;
-    position: absolute;
-    right: 5%;
-    bottom: 5%;
-}
+.reel video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .reel button {
-    min-width: 76px;
-    min-height: 44px;
-    border-radius: 24px;
+    padding: 0;
+    border-radius: 50%;
     border: 1px solid #ffffff80;
     color: white;
-    background: #000a;
+    background: #101315c9;
+    box-shadow: 0 3px 16px #0002;
     cursor: pointer;
-    font: 500 .9rem var(--font-sans);
+    font: 500 1.04rem var(--font-sans);
+    touch-action: manipulation;
 }
-.reel button:hover { background: #000; }
+.reel button:hover { background: #003b36; }
 .reel button:focus-visible { outline-color: white; }
+.reel button svg { display: block; margin: auto; fill: currentColor; }
 .reel .reel-play {
     position: absolute;
     top: 72%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: clamp(56px, 7vw, 86px);
-    min-width: 0;
+    width: clamp(54px, 8vw, 80px);
     aspect-ratio: 1;
-    padding: 0;
-    border-radius: 50%;
-    background: #101315bc;
-    color: white;
-    box-shadow: 0 3px 16px #0003;
 }
-.reel-play svg { display: block; margin: auto; }
-.reel .reel-play:hover { background: #003b36; }
-.explore { text-align: center; font: 500 .95rem var(--font-sans); }
+.reel-controls, #close-reel { display: none; }
+
+html.reel-open { overflow: hidden; }
+.reel.is-open {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: #080a0c;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    touch-action: manipulation;
+}
+.is-open .reel-stage {
+    width: min(100vw, 177.77778vh);
+    width: min(100vw, 177.77778dvh);
+    border-radius: 0;
+    box-shadow: none;
+}
+.is-open .reel-controls, .is-open #close-reel {
+    position: absolute;
+    display: flex;
+    gap: 12px;
+    right: max(22px, 3vw, env(safe-area-inset-right));
+}
+.reel-controls { bottom: max(24px, 4vh, env(safe-area-inset-bottom)); }
+#close-reel { top: max(22px, 3vh, env(safe-area-inset-top)); }
+#close-reel, #sound { width: 56px; height: 56px; }
+#playback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 56px;
+    min-width: 128px;
+    border-radius: 30px;
+}
+.reel-controls svg, #close-reel svg { width: 26px; height: 26px; }
+.reel #playback svg { margin: 0; }
+#playback .play-icon, #playback.paused .pause-icon,
+#sound .sound-off, #sound.muted .sound-on { display: none; }
+#playback.paused .play-icon, #sound.muted .sound-off { display: inline; }
+
+@media (max-width: 940px) and (orientation: landscape) {
+    #playback { min-width: 60px; }
+    #playback span { display: none; }
+}
+@media (orientation: portrait) {
+    .is-open .reel-controls { right: 50%; transform: translateX(50%); }
+}
+.explore { text-align: center; margin: 1.15rem 0; font: 500 .95rem var(--font-sans); }
 
 article, #papers {
     width: 90%;
@@ -129,29 +176,6 @@ article a { text-decoration: underline; text-underline-offset: .18em; }
 
 @media (max-width: 1000px) {
     header nav { width: 100%; }
-}
-
-@media (max-width: 760px) {
-    .reel-section {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: .65rem 5vw;
-    }
-    .reel { display: contents; }
-    .reel video { background: #111; }
-    .reel-controls { position: static; }
-    .reel-controls button {
-        min-width: 70px;
-        font-size: .85rem;
-        background: transparent;
-        border-color: var(--color-border);
-        color: var(--color-text);
-    }
-    .reel-controls button:hover { background: #e7efeb; }
-    .reel-controls button:focus-visible { outline-color: var(--color-link); }
-    .explore { margin: 0; font-size: .86rem; }
 }
 
 @media (max-width: 600px) {
