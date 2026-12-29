@@ -1,8 +1,8 @@
 :root {
-    --color-text: #273342;
-    --color-heading: #152337;
+    --color-text: #2d3643;
+    --color-heading: #141922;
     --color-text-muted: #556174;
-    --color-link: #1b5e9c;
+    --color-link: #175cb7;
     --color-link-hover: #093d74;
     --color-bg: #fff;
     --color-surface: #f5f7fa;
@@ -27,15 +27,15 @@ body {
 
 h1, h2, h3 {
     color: var(--color-heading);
-    font: 400 1.4rem/1.28 var(--font-serif);
+    font: 600 1.4rem/1.28 var(--font-sans);
     letter-spacing: -.02em;
     margin: 0;
 }
 
-h1 { font-size: clamp(2.1rem, 4.1vw, 3rem); letter-spacing: -.04em; }
+h1 { font-size: clamp(2.1rem, 4.1vw, 3rem); letter-spacing: -.03em; }
 h2 { font-size: clamp(1.7rem, 3vw, 2.05rem); letter-spacing: -.032em; }
-a { color: var(--color-link); text-decoration: none; text-underline-offset: .2em; }
-a:hover { color: var(--color-link-hover); text-decoration: underline; }
+a { color: var(--color-link); text-decoration: none; }
+a:hover { color: var(--color-link-hover); }
 
 .site-header, body > main, .site-footer {
     width: var(--page-width);
@@ -61,12 +61,8 @@ a:hover { color: var(--color-link-hover); text-decoration: underline; }
     color: var(--color-text);
 }
 
-.site-header nav a:hover, .site-header [aria-current] {
-    color: var(--color-link);
-    text-decoration: underline;
-    text-underline-offset: .55em;
-    text-decoration-thickness: 1.5px;
-}
+.site-header nav a:hover, .site-header nav [aria-current] { color: var(--color-link); }
+.site-header nav [aria-current] { font-weight: 600; }
 
 .site-footer {
     margin-top: 4rem;
@@ -290,7 +286,6 @@ html:has(#demo-player[open]) { overflow: hidden; }
 }
 .blog-list .blog-title:hover {
   color: var(--color-link-hover);
-  text-decoration: underline;
 }
 .blog-list .blog-meta {
   color: var(--color-text-muted);
@@ -364,7 +359,7 @@ html:has(#demo-player[open]) { overflow: hidden; }
   color: #374151;
   font-size: 0.92rem;
 }
-.toc a:hover { color: #111827; text-decoration: underline; }
+.toc a:hover { color: #111827; }
 .toc-empty { color: #6b7280; font-size: 0.9rem; }
 
 @media (max-width: 1024px) {
@@ -551,7 +546,7 @@ html:has(#demo-player[open]) { overflow: hidden; }
 }
 .blog-post-body li { margin: 0.35rem 0; }
 
-.blog-post-body a { color: #0066cc; text-decoration: underline; }
+.blog-post-body a { color: #0066cc; }
 .blog-post-body a:hover { color: #000; }
 
 /* Media, code, quotes */
@@ -734,7 +729,7 @@ html:has(#demo-player[open]) { overflow: hidden; }
   color: inherit;
   text-decoration: none;
 }
-.blog-post-body .rnn-note .note-path a:hover { text-decoration: underline; }
+.blog-post-body .rnn-note .note-path a:hover { color: var(--color-link); }
 .blog-post-body .rnn-note .note-chapter {
   margin-top: 44px;
   padding-top: 22px;

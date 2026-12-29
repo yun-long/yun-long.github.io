@@ -1,50 +1,88 @@
-.bio { margin-block: clamp(1.7rem, 3.2vw, 2.8rem) 2rem; }
+.bio { margin-block: clamp(1.7rem, 3vw, 2.65rem) 1.9rem; }
 .identity {
     display: flex;
     align-items: center;
-    gap: 1.4rem;
-    margin-bottom: 1.35rem;
+    gap: 1.25rem;
+    margin-bottom: 1.4rem;
 }
 .identity img {
-    width: clamp(78px, 10vw, 100px);
-    flex-shrink: 0;
+    width: clamp(72px, 8.5vw, 88px);
     height: auto;
     aspect-ratio: 1;
-    border-radius: 50%;
     object-fit: cover;
+    border-radius: 50%;
 }
-.identity h1 { font-size: clamp(2.1rem, 3.9vw, 3.05rem); }
-.identity span {
+.identity h1 {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -.03em;
+}
+.identity h1 span {
     display: inline-block;
-    margin-left: .18em;
-    color: #667587;
-    font: 400 .52em/1.2 'Kaiti SC', 'STKaiti', 'Songti SC', serif;
-    letter-spacing: .05em;
+    color: var(--color-text-muted);
+    font-size: .48em;
+    font-weight: 400;
+    letter-spacing: .04em;
+    margin-left: .16em;
 }
-.identity p { margin: .28rem 0 0; font-weight: 500; }
-.bio > p { font-size: 1.045rem; margin: .86rem 0; }
-.social {
-    margin-left: auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: .2rem 1.4rem;
-    font-size: .92rem;
+.nameplate p { margin: .32rem 0 0; color: var(--color-text-muted); font-size: 1.05rem; }
+.nameplate a { font-weight: 500; }
+.bio > p {
+    margin: .85rem 0 0;
+    font-size: clamp(1rem, 1.4vw, 1.05rem);
+    line-height: 1.58;
+    text-wrap: pretty;
+}
+.bio > .lead {
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
     font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -.02em;
+    color: var(--color-heading);
+    text-wrap: balance;
 }
+.identity .social { margin-left: auto; }
+.social { display: flex; align-items: center; gap: .6rem; }
 .social a {
-    display: inline-flex;
-    gap: .4em;
-    align-items: center;
-    min-height: 1.8rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-text-muted);
 }
-.social svg { width: 1.24em; height: 1.24em; fill: currentColor; }
+.social a:hover, .social a:focus-visible { color: var(--color-link); }
+.social svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
+
+@media (max-width: 740px) {
+    .bio { margin-block: 1.55rem; }
+    .identity { display: grid; grid-template-columns: auto 1fr; gap: .35rem .95rem; margin-bottom: .75rem; }
+    .identity img { width: clamp(56px, 18vw, 76px); }
+    .identity h1 { font-size: clamp(1.42rem, 7.2vw, 2.15rem); }
+    .identity h1 span { font-size: .54em; }
+    .nameplate p { font-size: .9rem; line-height: 1.45; }
+    .identity .social { grid-column: 1 / -1; margin-left: -.6rem; }
+    .bio > p { line-height: 1.53; }
+}
 
 .film { margin: 0; }
+.film figcaption, .demo-links, .research-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1.6rem;
+}
 .film figcaption {
-    margin-top: 1rem;
-    text-align: center;
+    margin-top: .8rem;
     font-size: .95rem;
     font-weight: 500;
+}
+.film figcaption a { padding-block: .45rem; }
+.demo-links a { color: var(--color-text-muted); }
+.demo-links a:hover { color: var(--color-link-hover); }
+@media (max-width: 740px) {
+    .film figcaption { justify-content: center; gap: .1rem 2rem; font-size: clamp(.85rem, 3.7vw, .95rem); }
+    .demo-links { column-gap: clamp(.75rem, 4vw, 1.6rem); }
 }
 
 .reel-section { aspect-ratio: 16 / 9; }
@@ -131,21 +169,4 @@ html.reel-open { overflow: hidden; }
 }
 @media (orientation: portrait) {
     .is-open .reel-controls { right: 50%; transform: translateX(50%); }
-}
-
-@media (max-width: 1000px) {
-    .identity { flex-wrap: wrap; gap: .8rem 1rem; }
-    .social { width: 100%; }
-    .bio > p { font-size: 1rem; }
-}
-@media (max-width: 640px) {
-    .bio { margin-block: 1.5rem; }
-    .identity { gap: .85rem; margin-bottom: .9rem; }
-    .identity img { width: 18vw; }
-    .identity h1 { font-size: clamp(1.55rem, 7.6vw, 2.25rem); }
-    .identity p { font-size: .875rem; line-height: 1.45; }
-    .nameplate { flex: 1; }
-    .social { font-size: clamp(.76rem, 3.65vw, .845rem); gap: .35rem; justify-content: space-between; }
-    .social a { min-height: 2.2rem; }
-    .film figcaption { font-size: .9rem; margin-top: .75rem; }
 }
