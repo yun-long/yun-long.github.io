@@ -85,124 +85,11 @@ a:hover { color: var(--color-link-hover); }
 }
 .subpage h1 { margin-bottom: 1.65rem; }
 
-/* Research projects and their publications */
-.research {
-    max-width: 990px;
-    margin-top: clamp(2rem, 4.4vw, 3.5rem);
-}
-.research-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 1.65rem;
-}
-.research-heading a, .resources { font-size: .92rem; font-weight: 500; }
-
-.research article {
-    display: grid;
-    grid-template-columns: 25% 1fr;
-    align-items: center;
-    gap: clamp(1.5rem, 3vw, 2.35rem);
-    padding-block: 1.8rem;
-    border-top: 1px solid var(--color-border);
-}
-
-.research article:target, .research article:has(:target) {
-    background: #f1f6fc;
-    box-shadow: 10px 0 #f1f6fc, -10px 0 #f1f6fc;
-}
-.research article :target { scroll-margin-top: 10rem; }
-.research h2, .repository h2, .blog-list-item h3 {
+.repository h2, .blog-list-item h3 {
     font: 600 1.24rem/1.4 var(--font-sans);
     letter-spacing: -.02em;
 }
-.research p { margin: .35rem 0 0; font-size: .99rem; line-height: 1.55; }
-.citation { margin-top: .8rem; font-size: .95rem; line-height: 1.45; }
-.citation > a { font-weight: 500; }
-.citation p { font-size: .89rem; color: var(--color-text-muted); margin-top: .18rem; }
-.citation strong { color: var(--color-text); font-weight: 600; }
-.resources {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .25rem 1.2rem;
-    margin-top: .5rem;
-}
 
-.preview { position: relative; display: block; }
-.preview img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: 8px;
-}
-#cube img { object-view-box: inset(7%); }
-#pendulum img { object-fit: contain; }
-.preview::before, .preview::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    margin: auto;
-}
-.preview::before {
-    width: 44px;
-    height: 44px;
-    background: #101315c9;
-    border: 1px solid #ffffffaa;
-    border-radius: 50%;
-}
-.preview::after {
-    width: 0;
-    height: 0;
-    border: 8px solid transparent;
-    border-width: 8px 0 8px 13px;
-    border-left-color: white;
-    transform: translateX(1px);
-}
-.preview:hover::before, .preview:focus-visible::before { background: var(--color-link-hover); }
-
-html:has(#demo-player[open]) { overflow: hidden; }
-#demo-player {
-    padding: 0;
-    border: 0;
-    border-radius: 12px;
-    color: white;
-    background: #101315;
-    width: min(94vw, 1080px, 150dvh);
-}
-#demo-player::backdrop { background: #070e1ac9; }
-#demo-player > div {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: .2rem .4rem .2rem 1.1rem;
-}
-#demo-title { font: 500 1rem/1.35 var(--font-sans); color: white; letter-spacing: 0; }
-#demo-player button {
-    background: none;
-    border: 0;
-    cursor: pointer;
-    color: white;
-    width: 46px;
-    height: 46px;
-    font-size: 1.8rem;
-    outline-offset: -4px;
-}
-#demo-player video { width: 100%; display: block; max-height: calc(90dvh - 60px); }
-
-@media (max-width: 720px) {
-    .research article { display: block; padding-block: 1.45rem; }
-    .research-heading { margin-bottom: 1.25rem; }
-    .research-heading a, .resources { font-size: .87rem; }
-    .research p { font-size: .94rem; }
-    .citation { clear: both; font-size: .91rem; }
-    .citation p { font-size: .85rem; }
-    .preview { float: right; width: 35%; margin: .18rem 0 .55rem 1rem; }
-    .preview::before { width: 34px; height: 34px; }
-    .preview::after { border-width: 6px 0 6px 10px; }
-}
 .repository { border-top: 1px solid var(--color-border); }
 .repository { padding-block: 1.75rem; }
 .repository h2 a { color: var(--color-heading); }
@@ -212,7 +99,7 @@ html:has(#demo-player[open]) { overflow: hidden; }
 .repository small { font-size: .88rem; color: var(--color-text-muted); }
 
 @media (max-width: 640px) {
-    .research h2, .repository h2, .blog-list-item h3 { font-size: 1.08rem; }
+    .repository h2, .blog-list-item h3 { font-size: 1.08rem; }
 }
 
 /* Distill AI introduction and notes */

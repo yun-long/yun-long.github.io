@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <title>Research | Yunlong Song</title>
     <meta name="description" content="Yunlong Song’s research projects, publications and demos on robotic manipulation, legged locomotion and autonomous flight.">
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="research.css">
+    <script src="research.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body>
+<body class="research-page">
     <header class="site-header" id="top">
         <nav aria-label="Main">
-            <a href="index.html">About</a>
+            <a href="index.html">Home</a>
             <a href="project.html" aria-current="page">Research</a>
             <a href="opensource.html">Open source</a>
             <a href="blog.html">Distill AI</a>
@@ -19,181 +21,215 @@
     <main class="research" id="papers">
         <div class="research-heading">
             <h1 id="papers-title">Research</h1>
-            <a href="https://scholar.google.com/citations?user=EzAXL9QAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a>
+            <div class="views" role="group" aria-label="Research view" hidden>
+                <a href="#demos">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+                    Demos
+                </a>
+                <a href="#papers">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v2H1zm0 5h14v2H1zm0 5h14v2H1z"/></svg>
+                    Papers
+                </a>
+            </div>
+            <a class="scholar" href="https://scholar.google.com/citations?user=EzAXL9QAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a>
         </div>
 
-        <article id="cube">
-            <a class="preview demo" href="videos/rubik_web_crop.mp4" aria-label="Play dexterous manipulation demo">
-                <img src="images/rubik_web_crop.jpg" width="240" height="135" loading="lazy" alt="">
-            </a>
-            <div>
+        <section id="demos" aria-label="Research demos">
+            <article class="feature" id="racing">
+                <div class="race-media">
+                    <img src="images/research/race.jpg" alt="A racing drone lit up on the launch stand in Zurich" width="1600" height="900" fetchpriority="high">
+                </div>
+                <div class="feature-copy">
+                    <p class="venue">Science Robotics · 2023</p>
+                    <h2>Superhuman<br> drone racing</h2>
+                    <p id="race-caption" aria-live="polite">We used reinforcement learning to train a drone that beat human racing champions. In flight tests, it reached 108&nbsp;km/h and pulled over 12&nbsp;g.</p>
+                    <div class="resources" data-papers="Paper">
+                        <a class="demo watch" href="videos/drone_racing.mp4" aria-label="Play superhuman drone racing demo">Watch race</a>
+                    </div>
+                </div>
+                <div class="shots" role="group" aria-label="Drone racing videos">
+                    <a class="demo" href="videos/drone_racing.mp4" data-preview="race" data-action="Watch race">
+                        <img src="images/research/race.jpg" width="160" height="90" alt="">Race
+                    </a>
+                    <a class="demo" id="racing-limit" href="videos/splits.mp4" data-preview="flight" data-action="Watch flight"
+                       data-caption="We put reinforcement learning and optimal control to the test on the same course. Watch the drone bank through the gates at full speed.">
+                        <img src="images/research/flight.jpg" width="160" height="90" alt="">Flight tests
+                    </a>
+                    <a class="demo" id="rl-training" href="videos/RL-Training.mp4" data-preview="training" data-action="Watch training"
+                       data-caption="Each yellow line traces a simulated flight. As training progresses, the paths converge on a racing line through the gates.">
+                        <img src="images/research/training.jpg" width="160" height="90" alt="">Simulation
+                    </a>
+                </div>
+                <div class="citation" data-year="2023" id="racing-paper">
+                    <a href="https://www.science.org/stoken/author-tokens/ST-1485/full">Reaching the Limit in Autonomous Racing: Optimal Control Versus Reinforcement Learning</a>
+                    <p><strong>Y. Song</strong>, A. Romero, M. Müller, V. Koltun, and D. Scaramuzza · <em>Science Robotics</em>, 2023</p>
+                    <a class="extra" href="https://youtu.be/HGULBBAo5lA">Full video</a>
+                    <a class="extra" href="images/scirobotics_cover.jpg">Journal cover</a>
+                </div>
+            </article>
+
+            <article id="cube">
+                <a class="preview demo" href="videos/rubik_web_crop.mp4" aria-label="Play dexterous manipulation demo" data-preview="cube">
+                    <img src="images/research/cube.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="play" aria-hidden="true"></span>
+                </a>
+                <p class="venue">Genesis AI · 2026</p>
                 <h2>Dexterous manipulation</h2>
-                <p>Two robotic hands solve a Rubik’s Cube by shifting their grip between turns.</p>
-                <div class="citation" id="gene">
+                <p>I led the team that taught a general-purpose robot to solve a Rubik’s Cube. One hand steadies the cube while the other turns a face.</p>
+                <div class="resources" data-papers="Research post"></div>
+                <div class="citation" data-year="2026" id="gene">
                     <a href="https://www.genesis.ai/blog/gene-26-5-advancing-robotic-manipulation-to-human-level">GENE-26.5: Advancing Robotic Manipulation to Human Level</a>
                     <p>Genesis AI Team · <em>Genesis AI Blog</em>, 2026</p>
                 </div>
-            </div>
-        </article>
+            </article>
 
-        <article id="swarm">
-            <a class="preview demo" href="videos/perceptive_web.mp4" aria-label="Play quadruped swarms demo">
-                <img src="images/perceptive_web.jpg" width="240" height="135" loading="lazy" alt="">
-            </a>
-            <div>
-                <h2>Quadruped swarms</h2>
-                <p>We trained up to 512 simulated robots to navigate together and transferred the policy to six physical quadrupeds. Each robot uses one depth camera and yields to its neighbors without exchanging messages.</p>
-            </div>
-        </article>
-
-        <article id="obstacle-avoidance">
-            <a class="preview demo" href="videos/vision_swarm.mp4" aria-label="Play vision-based obstacle avoidance demo">
-                <img src="images/papers/agile-flight.jpg" width="240" height="135" loading="lazy" alt="">
-            </a>
-            <div>
-                <h2>Vision-based obstacle avoidance</h2>
-                <p>Drones fly through forests at up to 20 m/s using a $21 onboard computer.</p>
-                <div class="citation">
-                    <a href="https://www.nature.com/articles/s42256-025-01048-0">Learning Vision-based Agile Flight via Differentiable Physics</a>
-                    <p>Y. Zhang*, Y. Hu*, <strong>Y. Song</strong>*, D. Zou and W. Lin · <em>Nature Machine Intelligence</em>, 2025</p>
-                </div>
-                <div class="resources">
-                    <a href="https://youtu.be/LKg9hJqc2cc">Full video</a>
-                </div>
-            </div>
-        </article>
-
-        <article id="locomotion">
-            <a class="preview demo" href="videos/cheetah.mp4" aria-label="Play quadruped locomotion demo">
-                <img src="images/mit_cheetah.jpg" width="240" height="135" loading="lazy" alt="">
-            </a>
-            <div>
+            <article id="locomotion">
+                <a class="preview demo" href="videos/cheetah.mp4" aria-label="Play quadruped locomotion demo" data-preview="locomotion">
+                    <img src="images/research/locomotion.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="play" aria-hidden="true"></span>
+                </a>
+                <p class="venue">CoRL · 2024</p>
                 <h2>Quadruped locomotion</h2>
-                <p>We used gradients from a physics simulator to teach a quadruped to walk and recover from disturbances.</p>
-                <div class="citation" id="locomotion-paper">
+                <p>We used gradients from a physics simulator to teach the MIT Mini Cheetah to walk and recover from a shove.</p>
+                <div class="resources" data-papers="Paper">
+                    <a href="https://youtu.be/4dsS1jaLsn8">Oral presentation</a>
+                    <a href="https://youtu.be/weNq_w715xM">Full video</a>
+                </div>
+                <div class="citation" data-year="2024" id="locomotion-paper">
                     <a href="https://openreview.net/forum?id=XopATjibyz">Learning Quadruped Locomotion Using Differentiable Simulation</a>
                     <p><strong>Y. Song</strong>, S. Kim, and D. Scaramuzza · <em>CoRL</em>, 2024</p>
                 </div>
-                <div class="resources">
-                    <a href="https://youtu.be/weNq_w715xM">Full video</a>
-                    <a href="https://youtu.be/4dsS1jaLsn8">Oral presentation</a>
-                </div>
-            </div>
-        </article>
+            </article>
 
-        <article id="racing">
-            <a class="preview demo" href="videos/drone_racing.mp4" aria-label="Play superhuman drone racing demo">
-                <img src="images/drone.jpg" width="240" height="135" loading="lazy" alt="">
-            </a>
-            <div>
-                <h2>Superhuman drone racing</h2>
-                <p>A drone trained with reinforcement learning takes on human champions. In flight tests, our autonomous racer reached 108 km/h and accelerations above 12 g.</p>
-                <div class="citation" id="racing-paper">
-                    <a href="https://www.science.org/stoken/author-tokens/ST-1485/full">Reaching the Limit in Autonomous Racing: Optimal Control Versus Reinforcement Learning</a>
-                    <p><strong>Y. Song</strong>, A. Romero, M. Müller, V. Koltun, and D. Scaramuzza · <em>Science Robotics</em>, 2023</p>
-                </div>
-                <div class="resources">
-                    <a class="demo" id="racing-limit" href="videos/splits.mp4">Flight tests</a>
-                    <a class="demo" id="rl-training" href="videos/RL-Training.mp4">Training in simulation</a>
-                    <a href="https://youtu.be/HGULBBAo5lA">Full video</a>
-                    <a href="images/scirobotics_cover.jpg">Journal cover</a>
-                </div>
-            </div>
-        </article>
+            <article id="swarm">
+                <a class="preview demo" href="videos/perceptive_web.mp4" aria-label="Play quadruped swarms demo" data-preview="swarm">
+                    <img src="images/research/swarm.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="play" aria-hidden="true"></span>
+                </a>
+                <p class="venue">Multi-robot navigation</p>
+                <h2>Quadruped swarms</h2>
+                <p>We trained up to 512 robots in simulation and transferred the policy to six quadrupeds. Each uses one depth camera to avoid its neighbors without exchanging messages.</p>
+            </article>
 
-        <article id="agilicious">
-            <a class="preview demo" href="videos/agilicious.mp4" aria-label="Play the Agilicious assembly animation">
-                <img src="images/papers/agilicious.jpg" width="240" height="135" loading="lazy" alt="">
-            </a>
-            <div>
-                <h2>Agilicious</h2>
-                <p>This 3D animation shows how the motors, vision sensor, onboard computer and flight controller fit together.</p>
-                <div class="citation">
+            <article id="obstacle-avoidance">
+                <a class="preview demo" href="videos/vision_swarm.mp4" aria-label="Play vision-based obstacle avoidance demo" data-preview="forest">
+                    <img src="images/research/forest.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="play" aria-hidden="true"></span>
+                </a>
+                <p class="venue">Nature Machine Intelligence · 2025</p>
+                <h2>Vision-based obstacle avoidance</h2>
+                <p>Our drones fly between trees at up to 20&nbsp;m/s. Each one runs its flight policy on a $21 onboard computer.</p>
+                <div class="resources" data-papers="Paper">
+                    <a href="https://youtu.be/LKg9hJqc2cc">Full video</a>
+                </div>
+                <div class="citation" data-year="2025">
+                    <a href="https://www.nature.com/articles/s42256-025-01048-0">Learning Vision-based Agile Flight via Differentiable Physics</a>
+                    <p>Y. Zhang*, Y. Hu*, <strong>Y. Song</strong>*, D. Zou and W. Lin · <em>Nature Machine Intelligence</em>, 2025</p>
+                </div>
+            </article>
+
+            <article class="feature" id="agilicious">
+                <div class="assembly">
+                    <video muted playsinline preload="none" poster="images/research/assembly.jpg" aria-label="Exploded view of the Agilicious quadrotor"></video>
+                    <label hidden>
+                        Assembled
+                        <input type="range" min="0" max="100" value="100" aria-label="Separate the Agilicious components">
+                        Exploded
+                    </label>
+                </div>
+                <div class="feature-copy">
+                    <p class="venue">Science Robotics · 2022</p>
+                    <h2>Agilicious</h2>
+                    <p>We built an open-source quadrotor for high-speed flight. Explore how the vision sensor, onboard computer and flight controller fit together.</p>
+                    <div class="resources" data-papers="Paper">
+                        <a class="demo watch" href="videos/agilicious.mp4" aria-label="Play the Agilicious assembly animation">Watch assembly</a>
+                        <a href="https://github.com/uzh-rpg/agilicious">Code</a>
+                    </div>
+                </div>
+                <div class="citation" data-year="2022">
                     <a href="https://rpg.ifi.uzh.ch/docs/ScienceRobotics22_Foehn.pdf">Agilicious: Open-Source and Open-Hardware Agile Quadrotor for Vision-Based Flight</a>
                     <p>P. Foehn, E. Kaufmann, A. Romero, R. Penicka, S. Sun, L. Bauersfeld, T. Laengle, G. Cioffi, <strong>Y. Song</strong>, A. Loquercio, and D. Scaramuzza · <em><a href="https://doi.org/10.1126/scirobotics.abl6259">Science Robotics</a></em>, 2022</p>
                 </div>
-                <div class="resources">
-                    <a href="https://github.com/uzh-rpg/agilicious">Code</a>
-                </div>
-            </div>
-        </article>
+            </article>
 
-        <article id="mpc">
-            <a class="preview demo" href="videos/highmpc.mp4" aria-label="Play model predictive control for agile flight demo">
-                <img src="images/papers/policy-search.jpg" width="240" height="135" loading="lazy" alt="">
-            </a>
-            <div>
-                <h2>Model predictive control for agile flight</h2>
-                <p>We used policy search to learn how to tune a controller as a drone flies through a moving hoop.</p>
-                <div class="citation">
-                    <a href="https://ieeexplore.ieee.org/abstract/document/9719129">Policy Search for Model Predictive Control for Agile Drone Flight</a>
-                    <p><strong>Y. Song</strong> and D. Scaramuzza · <em>IEEE T-RO</em>, 2022</p>
-                </div>
-                <div class="citation">
-                    <a href="https://arxiv.org/abs/2007.10284">Learning High-level Policies for Model Predictive Control</a>
-                    <p><strong>Y. Song</strong> and D. Scaramuzza · <em>IROS</em>, 2020 (my first publication)</p>
-                </div>
-                <div class="resources">
-                    <a href="https://youtu.be/Qei7oGiEIxY">T-RO video</a>
-                    <a href="https://youtu.be/2uQcRnp7yI0">IROS video</a>
-                    <a href="https://github.com/uzh-rpg/high_mpc">Code</a>
-                </div>
-            </div>
-        </article>
-
-        <article id="flightmare">
-            <a class="preview" href="https://youtu.be/m9Mx1BCNGFU" aria-label="Watch the Flightmare video on YouTube">
-                <img src="images/papers/flightmare.jpg" width="240" height="135" loading="lazy" alt="">
-            </a>
-            <div>
+            <article id="flightmare">
+                <a class="preview" href="https://youtu.be/m9Mx1BCNGFU" aria-label="Watch the Flightmare video on YouTube" data-preview="flightmare">
+                    <img src="images/research/flightmare.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="play" aria-hidden="true"></span>
+                </a>
+                <p class="venue">CoRL · 2020</p>
                 <h2>Flightmare</h2>
-                <p>We built a simulator that runs many quadrotor flights in parallel and renders the camera views needed to train vision-based pilots.</p>
-                <div class="citation">
+                <p>I developed Flightmare to train vision-based pilots. The simulator runs many flights in parallel and renders what each drone sees.</p>
+                <div class="resources" data-papers="Paper">
+                    <a href="https://github.com/uzh-rpg/flightmare">Code</a>
+                </div>
+                <div class="citation" data-year="2020">
                     <a href="https://proceedings.mlr.press/v155/song21a.html">Flightmare: A Flexible Quadrotor Simulator</a>
                     <p><strong>Y. Song</strong>, S. Naji, E. Kaufmann, A. Loquercio, D. Scaramuzza · <em>CoRL</em>, 2020 (proceedings published in 2021)</p>
                 </div>
-                <div class="resources">
-                    <a href="https://github.com/uzh-rpg/flightmare">Code</a>
-                </div>
-            </div>
-        </article>
+            </article>
 
-        <article id="gran-turismo">
-            <a class="preview demo" href="videos/gt.mp4" aria-label="Play the Gran Turismo Sport demo">
-                <img src="images/gt.jpg" width="240" height="135" loading="lazy" alt="">
-            </a>
-            <div>
+            <article id="mpc">
+                <a class="preview demo" href="videos/highmpc.mp4" aria-label="Play model predictive control for agile flight demo" data-preview="mpc">
+                    <img src="images/research/mpc.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="play" aria-hidden="true"></span>
+                </a>
+                <p class="venue">IEEE T-RO · 2022</p>
+                <h2>Agile flight with MPC</h2>
+                <p>How do you fly through a swinging hoop? We used policy search to tune a model predictive controller in flight.</p>
+                <div class="resources" data-papers="T-RO paper|IROS paper">
+                    <a href="https://github.com/uzh-rpg/high_mpc">Code</a>
+                    <a href="https://youtu.be/Qei7oGiEIxY">T-RO video</a>
+                    <a href="https://youtu.be/2uQcRnp7yI0">IROS video</a>
+                </div>
+                <div class="citation" data-year="2022">
+                    <a href="https://ieeexplore.ieee.org/abstract/document/9719129">Policy Search for Model Predictive Control for Agile Drone Flight</a>
+                    <p><strong>Y. Song</strong> and D. Scaramuzza · <em>IEEE T-RO</em>, 2022</p>
+                </div>
+                <div class="citation" data-year="2020">
+                    <a href="https://arxiv.org/abs/2007.10284">Learning High-level Policies for Model Predictive Control</a>
+                    <p><strong>Y. Song</strong> and D. Scaramuzza · <em>IROS</em>, 2020 (my first publication)</p>
+                </div>
+            </article>
+
+            <article id="gran-turismo">
+                <a class="preview demo" href="videos/gt.mp4" aria-label="Play the Gran Turismo Sport demo" data-preview="gt">
+                    <img src="images/research/gt.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="play" aria-hidden="true"></span>
+                </a>
+                <p class="venue">Sony AI collaboration · 2019</p>
                 <h2>Gran Turismo Sport</h2>
-                <p>In 2019, I led a project with two master’s students to train a racing agent using reinforcement learning. Sony AI continued the work and later released GT Sophy.</p>
+                <p>I led a project with two master’s students to train a racing agent using reinforcement learning. Sony AI continued the work and later released GT Sophy.</p>
                 <div class="resources">
                     <a href="https://www.nature.com/articles/s41586-021-04357-7">Follow-up in Nature</a>
                     <a href="https://www.gran-turismo.com/us/gran-turismo-sophy/project/">GT Sophy</a>
                 </div>
-            </div>
-        </article>
+            </article>
 
-        <article id="pendulum">
-            <a class="preview demo" href="videos/pendulum.mp4" aria-label="Play real-world reinforcement learning demo">
-                <img src="images/furuta.jpg" width="240" height="135" loading="lazy" alt="">
-            </a>
-            <div>
+            <article id="pendulum">
+                <a class="preview demo" href="videos/pendulum.mp4" aria-label="Play real-world reinforcement learning demo" data-preview="pendulum">
+                    <img src="images/research/pendulum.jpg" width="960" height="540" loading="lazy" alt="">
+                    <span class="play" aria-hidden="true"></span>
+                </a>
+                <p class="venue">Furuta pendulum</p>
                 <h2>Real-world reinforcement learning</h2>
-                <p>I trained a neural network in simulation, then fine-tuned it on a physical Furuta pendulum. The controller keeps the pendulum upright even when it gets knocked off balance.</p>
-            </div>
-        </article>
+                <p>I trained a neural network in simulation and fine-tuned it on a real pendulum. When someone knocks the rod off balance, the controller brings it upright again.</p>
+            </article>
+        </section>
+        <section id="publications" aria-label="Publications and research reports" hidden></section>
 
         <article id="thesis-title">
             <a class="preview" href="https://youtu.be/DskNmbKzwf0?si=PYfEU-9RyGKbAZt2" aria-label="Watch the PhD defense on YouTube">
-                <img src="images/phd_defense.jpg" width="240" height="135" loading="lazy" alt="">
+                <img src="images/phd_defense.jpg" width="640" height="360" loading="lazy" alt="">
+                <span class="play" aria-hidden="true"></span>
             </a>
             <div>
-                <h2>PhD thesis</h2>
-                <div class="citation">
-                    <a href="https://www.zora.uzh.ch/id/eprint/277906/1/277906.pdf#page=19.89">Learning Robot Control: From Reinforcement Learning to Differentiable Simulation</a>
-                    <p><strong>Yunlong Song</strong>, <em>summa cum laude</em> · <em>University of Zurich</em>, 2024</p>
-                    <p>Committee members were <a href="https://rpg.ifi.uzh.ch/people_scaramuzza.html">Davide Scaramuzza</a>, <a href="https://rsl.ethz.ch/the-lab/people/person-detail.MTIxOTEx.TGlzdC8yNDQxLC0xNDI1MTk1NzM1.html">Marco Hutter</a>, <a href="https://sites.google.com/view/riedmiller/home">Martin Riedmiller</a> and <a href="https://yukezhu.me/">Yuke Zhu</a>.</p>
-                </div>
+                <p class="venue">PhD thesis · University of Zurich · 2024</p>
+                <h2><a href="https://www.zora.uzh.ch/id/eprint/277906/1/277906.pdf#page=19.89">Learning Robot Control: From Reinforcement Learning to Differentiable Simulation</a></h2>
+                <p>Yunlong Song, <em>summa cum laude</em></p>
+                <p class="committee">Committee members were <a href="https://rpg.ifi.uzh.ch/people_scaramuzza.html">Davide Scaramuzza</a>, <a href="https://rsl.ethz.ch/the-lab/people/person-detail.MTIxOTEx.TGlzdC8yNDQxLC0xNDI1MTk1NzM1.html">Marco Hutter</a>, <a href="https://sites.google.com/view/riedmiller/home">Martin Riedmiller</a> and <a href="https://yukezhu.me/">Yuke Zhu</a>.</p>
                 <div class="resources">
+                    <a href="https://www.zora.uzh.ch/id/eprint/277906/1/277906.pdf#page=19.89">Thesis PDF</a>
                     <a href="https://youtu.be/DskNmbKzwf0?si=PYfEU-9RyGKbAZt2">PhD defense</a>
                 </div>
             </div>
@@ -210,33 +246,5 @@
         </div>
         <video controls playsinline></video>
     </dialog>
-    <script>
-        const dialog = document.getElementById('demo-player');
-        const video = dialog.querySelector('video');
-        const title = document.getElementById('demo-title');
-
-        // Direct media links also work without JavaScript or native dialogs.
-        if (dialog.showModal) {
-            for (const link of document.querySelectorAll('a.demo')) {
-                link.addEventListener('click', event => {
-                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                    event.preventDefault();
-                    title.textContent = link.textContent.trim() || link.closest('article').querySelector('h2').textContent;
-                    video.src = link.href;
-                    dialog.showModal();
-                    video.play().catch(() => { /* Native playback controls remain available. */ });
-                });
-            }
-            dialog.querySelector('button').addEventListener('click', () => dialog.close());
-            dialog.addEventListener('click', event => {
-                if (event.target === dialog) dialog.close();
-            });
-            dialog.addEventListener('close', () => {
-                video.pause();
-                video.removeAttribute('src');
-                video.load();
-            });
-        }
-    </script>
 </body>
 </html>
