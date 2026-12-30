@@ -1,0 +1,126 @@
+:root {
+    color-scheme: dark;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #f9f4e9;
+    background: #18241e;
+    --edge: clamp(24px, 3.8vw, 68px);
+}
+body { margin: 0; overflow: hidden; user-select: none; }
+#world, #loading, #loading img { width: 100%; height: 100%; position: fixed; inset: 0; }
+#world { display: block; outline: none; touch-action: none; cursor: grab; }
+#world:active { cursor: grabbing; }
+#loading { display: grid; place-items: center; transition: opacity .5s; }
+#loading img { object-fit: cover; }
+#loading p, noscript {
+    position: relative;
+    background: #101813cc;
+    padding: .95em 1.35em;
+    border-radius: 2em;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: .06em;
+    margin: 0 20px;
+}
+#loading p::before {
+    content: "";
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    vertical-align: -.2em;
+    border: 2px solid #fff4;
+    border-top-color: #f3d1a0;
+    border-radius: 50%;
+    margin-right: .85em;
+    animation: circle 1s linear infinite;
+}
+@keyframes circle { to { transform: rotate(360deg); } }
+.fallback #loading p::before { display: none; }
+body[data-ready] #loading { opacity: 0; pointer-events: none; }
+footer {
+    position: fixed;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    padding: 100px max(var(--edge), env(safe-area-inset-right)) calc(45px + env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+    pointer-events: none;
+    background: linear-gradient(transparent, #10171250 48%, #0d1413bd);
+}
+footer[hidden] { display: none; }
+.brand { text-shadow: 0 2px 12px #02090570; }
+.place { font-size: 11px; display: flex; align-items: center; gap: 12px; letter-spacing: .18em; font-weight: 500; text-transform: uppercase; }
+.place::before { content: ""; height: 1px; width: 31px; background: #e2bb82; }
+.place span::before { content: ""; display: inline-block; vertical-align: .2em; width: 4px; height: 4px; margin-right: 12px; border-radius: 50%; background: #eee4d7; }
+h1 {
+    font: 600 clamp(32px, 3.1vw, 54px)/1.18 "Songti SC", "Noto Serif CJK SC", STSong, SimSun, serif;
+    letter-spacing: .08em;
+    margin: 12px 0 0;
+}
+h1 span { font-size: .78em; margin-inline: .23em; }
+#controls { position: relative; margin-bottom: 8px; }
+#nav {
+    display: flex;
+    gap: 2px;
+    padding: 5px;
+    pointer-events: auto;
+    background: #121916b3;
+    border: 1px solid #ffffff40;
+    border-radius: 40px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+button {
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: .08em;
+    color: inherit;
+    border: 0;
+    height: 44px;
+    min-width: 82px;
+    padding: 0 16px;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color .25s, background-color .25s;
+}
+button:focus-visible { outline: 2px solid #f3c58a; outline-offset: 3px; }
+button:hover { background: #ffffff2b; }
+button[aria-pressed=true] { color: #1a251e; background: #f9f4e9; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+#hint {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: max-content;
+    font-size: 12px;
+    color: #fff;
+    text-shadow: 0 1px 5px #000;
+    animation: fade 1s 7s forwards;
+}
+@keyframes fade { to { opacity: 0; } }
+@media (max-width: 670px) and (orientation: portrait) {
+    footer { flex-direction: column; align-items: center; padding-bottom: calc(38px + env(safe-area-inset-bottom)); }
+    .brand { text-align: center; }
+    .place { justify-content: center; font-size: 10px; }
+    .place::before { display: none; }
+    h1 { font-size: 30px; margin-top: 7px; }
+    #controls { margin: 0; }
+    #hint { right: 50%; transform: translateX(50%); }
+}
+@media (max-height: 500px) {
+    footer { padding-top: 42px; padding-bottom: calc(27px + env(safe-area-inset-bottom)); }
+    #controls { margin-bottom: 0; }
+    .place { display: none; }
+    h1 { font-size: clamp(20px, 4.3vw, 30px); margin-bottom: 8px; }
+    #hint { top: calc(100% + 4px); font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #loading, button { transition: none; }
+    #loading p::before, #hint { animation: none; }
+}
