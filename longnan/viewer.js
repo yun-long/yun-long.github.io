@@ -4,7 +4,7 @@ import {
   courtLip, laneStart, laneEnd, walkEdge, walk, inside, schoolView, schoolPortrait,
   overhead, family, front, table, loft, yard, passage, junction, pondView, bankLevel,
   bankView, hillsideView
-} from './scene.js';
+} from './scene.js?v=10';
 
 const $ = selector => document.querySelector(selector);
 const canvas = $('#world');
@@ -17,6 +17,7 @@ const pts=[
   [[119,11,-2],[73,5,-73],51],front,schoolView,inside,table,loft,yard,passage,junction,
   [[60.94,3.6,-9.1],[55.3,1.64,-32.5],54],pondView,bankView,hillsideView
 ];
+const groveId=-1;
 const atHome=id=>id===5||id===14||(id>=7&&id<=12);
 const V=a=>new Vector3(...a),clamp=MathUtils.clamp;
 const smooth=t=>t*t*(3-2*t);
@@ -66,18 +67,18 @@ function main(){
   }
   function rotating(toggle) { rotation = toggle; }
   function lightNav(id) {
-    const destination = atHome(id) || id === 15 ? 5 : 0;
+    const destination = id === groveId ? groveId : atHome(id) || id === 15 ? 5 : 0;
     buttons.forEach(b => b.setAttribute('aria-pressed', +b.dataset.id === destination));
   }
   function activate(id){
     lightNav(id);
-    mode=id;walking=id===2||atHome(id);controls.enabled=!walking;
+    mode=id;walking=id===2||id===groveId||atHome(id);controls.enabled=!walking;
     if(walking)facing.setFromQuaternion(camera.quaternion,'YXZ');
     hint();
   }
   function setView(id,animate=true,spin=false,landing=false){
     rotating(spin);drag=null;keys.clear();
-    const [from,to,baseFov]=pts[id],eye=V(from),look=V(to);
+    const [from,to,baseFov]=id===groveId?ctx.groveView():pts[id],eye=V(from),look=V(to);
     // Pull back on narrow screens so both end columns remain in view.
     const narrow=id===6?clamp((1.35-camera.aspect)/.89,0,1):0;
     if(narrow)eye.lerp(V(schoolPortrait),narrow);
@@ -143,6 +144,10 @@ function main(){
     const side=new Vector3(-dir.z,0,dir.x),d=dir.multiplyScalar(z).addScaledVector(side,x);
     if(walking){
       const p=camera.position.clone().add(d);
+      if(mode===groveId){
+        camera.position.fromArray(ctx.groveWalk(p.x,p.z));
+        walkLook();return;
+      }
       if(atHome(mode)){
         const [ox,oz]=family.local(camera.position);
         let [u,v]=family.local(p);
@@ -227,6 +232,7 @@ function main(){
       else if(rotation)rotating(false);
       else setView(0);
     }
+    if(e.code==='KeyT')setView(groveId);
     if(e.code==='KeyG')setView(11);
     if(e.code==='KeyR')setView(13);
     if(e.code==='KeyJ')setView(12);
@@ -274,10 +280,12 @@ function main(){
 
   const views = {
     '#home':5, '#school':6, '#porch':6, '#court':7, '#front':5, '#passage':11, '#junction':12,
-    '#pond':14, '#bank':15, '#hillside':16, '#river':13, '#table':8, '#loft':9, '#yard':10
+    '#pond':14, '#bank':15, '#hillside':16, '#river':13, '#table':8, '#loft':9, '#yard':10, '#grove':groveId
   };
   size();
-  setView(views[location.hash] ?? 0, false);
+  const openLocation = () => setView(views[location.hash] ?? 0, false);
+  window.addEventListener('hashchange', openLocation);
+  openLocation();
   w.render();
   if (english) {
     canvas.setAttribute('aria-label', 'Shuangluo Village, Longnan, in 3D');
