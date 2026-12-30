@@ -4,7 +4,7 @@ import {
   courtLip, laneStart, laneEnd, walkEdge, walk, inside, schoolView, schoolPortrait,
   overhead, family, front, table, loft, yard, passage, junction, pondView, bankLevel,
   bankView, hillsideView
-} from './scene.js?v=11';
+} from './scene.js?v=12';
 
 const $ = selector => document.querySelector(selector);
 const canvas = $('#world');
@@ -38,6 +38,7 @@ function main(){
   const keys=new Set(),facing=new Euler(0,0,0,'YXZ');
   const coarse=matchMedia('(pointer:coarse)').matches;
   function mark(){dirty=true}
+  canvas.addEventListener('refine',mark);
   canvas.addEventListener('lightready',mark);
   function lens(fov){
     modeFov=fov;
@@ -276,7 +277,7 @@ function main(){
     if(walking&&outside.nearWater(camera.position)&&!moving&&!reduce.matches&&!document.hidden&&now-lastWater>62){
       dirty=true;lastWater=now;
     }
-    if(dirty){if(!moving&&!walking&&!rotation)safeOrbit();w.render();dirty=false}
+    if(dirty){if(!moving&&!walking&&!rotation)safeOrbit();w.render(undefined,true);dirty=false}
     requestAnimationFrame(frame);
   }
 
