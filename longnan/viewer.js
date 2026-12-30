@@ -1,10 +1,10 @@
 // Camera presets, movement and navigation for the web edition.
 import {
-  Vector3, MathUtils, Euler, OrbitControls, makeScene, prepare, atCourt,
+  Vector3, MathUtils, Euler, OrbitControls, createExplorer, makeScene, prepare, atCourt,
   courtLip, laneStart, laneEnd, walkEdge, walk, inside, schoolView, schoolPortrait,
   overhead, family, front, table, loft, yard, passage, junction, pondView, bankLevel,
   bankView, hillsideView
-} from './scene.js?v=10';
+} from './scene.js?v=11';
 
 const $ = selector => document.querySelector(selector);
 const canvas = $('#world');
@@ -24,6 +24,7 @@ const smooth=t=>t*t*(3-2*t);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 function main(){
   const w=makeScene(canvas),{camera,renderer,ctx}=w;
+  const outside=createExplorer(ctx,w.vegetation);
   const controls=new OrbitControls(camera,canvas);
   controls.enableDamping=false;
   controls.maxDistance=440;controls.minDistance=5;
@@ -37,6 +38,7 @@ function main(){
   const keys=new Set(),facing=new Euler(0,0,0,'YXZ');
   const coarse=matchMedia('(pointer:coarse)').matches;
   function mark(){dirty=true}
+  canvas.addEventListener('lightready',mark);
   function lens(fov){
     modeFov=fov;
     const homeLane=(moving?.id??mode)===11;
@@ -55,10 +57,10 @@ function main(){
     const text = english
       ? walking
         ? coarse ? 'Drag to look · Swipe with two fingers to walk' : 'Drag to look · Scroll or use WASD to walk'
-        : coarse ? 'Drag to orbit · Pinch to zoom' : 'Drag to orbit · Scroll to zoom'
+        : coarse ? 'Drag to orbit · Pinch to zoom · Tap twice to walk' : 'Drag to orbit · Scroll to zoom · Double-click to walk'
       : walking
         ? coarse ? '拖动环顾 · 双指滑动行走' : '拖动环顾 · 滚轮或 WASD 行走'
-        : coarse ? '拖动旋转 · 双指缩放' : '拖动旋转 · 滚轮缩放';
+        : coarse ? '拖动旋转 · 双指缩放 · 双击地面行走' : '拖动旋转 · 滚轮缩放 · 双击地面行走';
     if (text !== hint.textContent) {
       hint.lang = english ? 'en' : 'zh-CN';
       hint.textContent = text;
@@ -67,21 +69,22 @@ function main(){
   }
   function rotating(toggle) { rotation = toggle; }
   function lightNav(id) {
-    const destination = id === groveId ? groveId : atHome(id) || id === 15 ? 5 : 0;
+    const destination = atHome(id) || id === 15 ? 5 : outside.walking(id) ? id : 0;
     buttons.forEach(b => b.setAttribute('aria-pressed', +b.dataset.id === destination));
   }
   function activate(id){
     lightNav(id);
-    mode=id;walking=id===2||id===groveId||atHome(id);controls.enabled=!walking;
+    mode=id;walking=outside.walking(id)||atHome(id);controls.enabled=!walking;
     if(walking)facing.setFromQuaternion(camera.quaternion,'YXZ');
     hint();
   }
-  function setView(id,animate=true,spin=false,landing=false){
+  function setView(id,animate=true,spin=false,landing=false,entry=null){
     rotating(spin);drag=null;keys.clear();
-    const [from,to,baseFov]=id===groveId?ctx.groveView():pts[id],eye=V(from),look=V(to);
+    const [from,to,baseFov]=entry??(id===groveId?ctx.groveView():pts[id]),eye=V(from),look=V(to);
     // Pull back on narrow screens so both end columns remain in view.
     const narrow=id===6?clamp((1.35-camera.aspect)/.89,0,1):0;
     if(narrow)eye.lerp(V(schoolPortrait),narrow);
+    outside.place(id,eye,look);
     const fov=baseFov+13*narrow;
     canvas.focus({preventScroll:true});
     if(!animate||reduce.matches||camera.position.distanceTo(eye)<.5||(!landing&&atHome(id)&&atHome(mode)&&camera.position.distanceTo(eye)<62)){
@@ -129,12 +132,13 @@ function main(){
   }
   function walkLook(){
     camera.quaternion.setFromEuler(facing);
-    if(mode===14){
+    if(mode===14||!atHome(mode)){
       // Glance down as the water comes into view, leaving drag control intact.
-      const [u]=family.local(camera.position);
+      const [u,v]=family.local(camera.position);
+      const weight=mode===14?1:outside.pondGlance(u,v);
       const ahead=camera.getWorldDirection(new Vector3());
       const alignment=family.s*ahead.z-family.c*ahead.x;
-      camera.rotateX(-.23*MathUtils.smoothstep(-u,6,14)*MathUtils.smoothstep(alignment,.35,.94));
+      camera.rotateX(-.23*weight*MathUtils.smoothstep(-u,6,14)*MathUtils.smoothstep(alignment,.35,.94));
     }
     const dir=camera.getWorldDirection(new Vector3());
     controls.target.copy(camera.position).addScaledVector(dir,9);mark();
@@ -144,10 +148,6 @@ function main(){
     const side=new Vector3(-dir.z,0,dir.x),d=dir.multiplyScalar(z).addScaledVector(side,x);
     if(walking){
       const p=camera.position.clone().add(d);
-      if(mode===groveId){
-        camera.position.fromArray(ctx.groveWalk(p.x,p.z));
-        walkLook();return;
-      }
       if(atHome(mode)){
         const [ox,oz]=family.local(camera.position);
         let [u,v]=family.local(p);
@@ -179,18 +179,20 @@ function main(){
           const [x,,z]=family.pos([a,0,b]);
           y+=Math.max(ctx.surface(x,z)-family.floor,bankLevel(a));
         }
-        const next=inCourt?7:onLane?11:a< -8.12?14:mode===14&&a> -1.55?12:mode===7||mode===11?5:mode;
+        const next=outside.leave(a,b)?groveId:inCourt?7:onLane?11:a< -8.12?14:mode===14&&a> -1.55?12:mode===7||mode===11?5:mode;
         if(mode!==next){mode=next;lightNav(mode)}
         camera.position.fromArray(family.pos([a,MathUtils.lerp(camera.position.y-family.floor,y,.30),b]));
         walkLook();return;
       }
-      const c=.7313537,s=.6819984;
-      const u=clamp(p.x*c+p.z*s,2,62),v=clamp(-p.x*s+p.z*c,14.14,15.86);
-      camera.position.set(u*c-v*s,1.72,u*s+v*c);walkLook();
+      camera.position.fromArray(outside.move(camera.position,p));
+      if(outside.enter(camera.position.x,camera.position.z)){mode=14;lightNav(mode)}
+      walkLook();
     }else{
       controls.target.add(d);camera.position.add(d);controls.update();safeOrbit();mark();
     }
   }
+  outside.bind(canvas,camera,()=>!walking&&!moving,
+    stop=>setView(groveId,true,false,false,stop));
   controls.addEventListener('change',mark);
   controls.addEventListener('start',()=>rotating(false));
   canvas.addEventListener('pointerdown',e=>{
@@ -271,7 +273,7 @@ function main(){
       if(pressed('ShiftLeft','ShiftRight'))speed*=2.4;
       if(x||z)translate(x*speed,z*speed);
     }
-    if((mode===13||mode===14||mode===15)&&!moving&&!reduce.matches&&!document.hidden&&now-lastWater>62){
+    if(walking&&outside.nearWater(camera.position)&&!moving&&!reduce.matches&&!document.hidden&&now-lastWater>62){
       dirty=true;lastWater=now;
     }
     if(dirty){if(!moving&&!walking&&!rotation)safeOrbit();w.render();dirty=false}
@@ -280,7 +282,7 @@ function main(){
 
   const views = {
     '#home':5, '#school':6, '#porch':6, '#court':7, '#front':5, '#passage':11, '#junction':12,
-    '#pond':14, '#bank':15, '#hillside':16, '#river':13, '#table':8, '#loft':9, '#yard':10, '#grove':groveId
+    '#pond':14, '#bank':15, '#hillside':16, '#river':13, '#table':8, '#loft':9, '#yard':10, '#low':1,'#grove':groveId,'#lane':2,'#ponds':3
   };
   size();
   const openLocation = () => setView(views[location.hash] ?? 0, false);
